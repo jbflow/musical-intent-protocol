@@ -111,7 +111,10 @@ export type StructureIntent =
   | { action: "unmute"; target: TargetRef }
   | { action: "solo"; target: TargetRef }
   | { action: "unsolo"; target: TargetRef }
-  | { action: "load_device"; target: TargetRef; device: string; kind: "instrument" | "effect" };
+  | { action: "load_device"; target: TargetRef; device: string; kind: "instrument" | "effect" }
+  | { action: "select_device"; target: TargetRef; device_name: string }
+  | { action: "rename_device"; target: TargetRef; device_name: string; name: string }
+  | { action: "delete_device"; target: TargetRef; device_name: string };
 
 export interface NoteEvent {
   note_id?: string;

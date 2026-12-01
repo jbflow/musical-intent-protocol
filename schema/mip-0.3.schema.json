@@ -277,6 +277,37 @@
           },
           "required": ["action", "target", "device", "kind"],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "select_device" },
+            "target": { "$ref": "#/definitions/TargetRef" },
+            "device_name": { "type": "string" }
+          },
+          "required": ["action", "target", "device_name"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "rename_device" },
+            "target": { "$ref": "#/definitions/TargetRef" },
+            "device_name": { "type": "string" },
+            "name": { "type": "string" }
+          },
+          "required": ["action", "target", "device_name", "name"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "delete_device" },
+            "target": { "$ref": "#/definitions/TargetRef" },
+            "device_name": { "type": "string" }
+          },
+          "required": ["action", "target", "device_name"],
+          "additionalProperties": false
         }
       ]
     },

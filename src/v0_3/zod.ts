@@ -213,6 +213,28 @@ const StructureLoadDeviceSchema = z
     kind: z.enum(["instrument", "effect"]),
   })
   .strict();
+const StructureSelectDeviceSchema = z
+  .object({
+    action: z.literal("select_device"),
+    target: TargetRefSchema,
+    device_name: z.string(),
+  })
+  .strict();
+const StructureRenameDeviceSchema = z
+  .object({
+    action: z.literal("rename_device"),
+    target: TargetRefSchema,
+    device_name: z.string(),
+    name: z.string(),
+  })
+  .strict();
+const StructureDeleteDeviceSchema = z
+  .object({
+    action: z.literal("delete_device"),
+    target: TargetRefSchema,
+    device_name: z.string(),
+  })
+  .strict();
 
 export const StructureIntentSchema = z.union([
   StructureCreateTrackSchema,
@@ -227,6 +249,9 @@ export const StructureIntentSchema = z.union([
   StructureSoloSchema,
   StructureUnsoloSchema,
   StructureLoadDeviceSchema,
+  StructureSelectDeviceSchema,
+  StructureRenameDeviceSchema,
+  StructureDeleteDeviceSchema,
 ]);
 
 const MusicQuantizeSchema = z
