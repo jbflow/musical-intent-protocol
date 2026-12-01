@@ -1,0 +1,8 @@
+{
+  "domain": "structure",
+  "intent": {
+    "action": "delete_device",
+    "target": { "track_name": "Keys" },
+    "device_name": "Operator"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "domain": "structure",
+  "intent": {
+    "action": "rename_device",
+    "target": { "track_name": "Keys" },
+    "device_name": "Operator",
+    "name": "Pad Synth"
+  }
+}

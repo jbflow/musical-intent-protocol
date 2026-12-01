@@ -1,0 +1,7 @@
+{
+  "domain": "performance",
+  "intent": {
+    "action": "trigger_scene",
+    "scene_name": "Chorus"
+  }
+}
