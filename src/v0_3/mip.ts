@@ -114,7 +114,15 @@ export type StructureIntent =
   | { action: "load_device"; target: TargetRef; device: string; kind: "instrument" | "effect" }
   | { action: "select_device"; target: TargetRef; device_name: string }
   | { action: "rename_device"; target: TargetRef; device_name: string; name: string }
-  | { action: "delete_device"; target: TargetRef; device_name: string };
+  | { action: "delete_device"; target: TargetRef; device_name: string }
+  | { action: "select_clip"; target: TargetRef }
+  | { action: "rename_clip"; target: TargetRef; name: string }
+  | { action: "delete_clip"; target: TargetRef }
+  | { action: "duplicate_clip"; target: TargetRef; name?: string }
+  | { action: "select_scene"; target: TargetRef }
+  | { action: "rename_scene"; target: TargetRef; name: string }
+  | { action: "delete_scene"; target: TargetRef }
+  | { action: "duplicate_scene"; target: TargetRef; name?: string };
 
 export interface NoteEvent {
   note_id?: string;
@@ -289,8 +297,8 @@ export interface ParametersTarget {
  * `set` applies `amount` as an absolute value.
  */
 export type ParametersIntent =
-  | { action: "increase"; target: ParametersTarget; amount: number; unit?: ParameterUnit }
-  | { action: "decrease"; target: ParametersTarget; amount: number; unit?: ParameterUnit }
+  | { action: "increase"; target: ParametersTarget; amount: number; unit?: ParameterUnit; relative_steps?: boolean }
+  | { action: "decrease"; target: ParametersTarget; amount: number; unit?: ParameterUnit; relative_steps?: boolean }
   | { action: "set"; target: ParametersTarget; amount: number; unit?: ParameterUnit };
 
 export type ParameterValue = string | number;

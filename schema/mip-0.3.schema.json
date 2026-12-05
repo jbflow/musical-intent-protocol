@@ -308,6 +308,82 @@
           },
           "required": ["action", "target", "device_name"],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "select_clip" },
+            "target": { "$ref": "#/definitions/TargetRef" }
+          },
+          "required": ["action", "target"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "rename_clip" },
+            "target": { "$ref": "#/definitions/TargetRef" },
+            "name": { "type": "string" }
+          },
+          "required": ["action", "target", "name"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "delete_clip" },
+            "target": { "$ref": "#/definitions/TargetRef" }
+          },
+          "required": ["action", "target"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "duplicate_clip" },
+            "target": { "$ref": "#/definitions/TargetRef" },
+            "name": { "type": "string" }
+          },
+          "required": ["action", "target"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "select_scene" },
+            "target": { "$ref": "#/definitions/TargetRef" }
+          },
+          "required": ["action", "target"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "rename_scene" },
+            "target": { "$ref": "#/definitions/TargetRef" },
+            "name": { "type": "string" }
+          },
+          "required": ["action", "target", "name"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "delete_scene" },
+            "target": { "$ref": "#/definitions/TargetRef" }
+          },
+          "required": ["action", "target"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "duplicate_scene" },
+            "target": { "$ref": "#/definitions/TargetRef" },
+            "name": { "type": "string" }
+          },
+          "required": ["action", "target"],
+          "additionalProperties": false
         }
       ]
     },
@@ -732,7 +808,8 @@
             "action": { "const": "increase" },
             "target": { "$ref": "#/definitions/ParametersTarget" },
             "amount": { "type": "number" },
-            "unit": { "$ref": "#/definitions/ParameterUnit" }
+            "unit": { "$ref": "#/definitions/ParameterUnit" },
+            "relative_steps": { "type": "boolean" }
           },
           "required": ["action", "target", "amount"],
           "additionalProperties": false
@@ -743,7 +820,8 @@
             "action": { "const": "decrease" },
             "target": { "$ref": "#/definitions/ParametersTarget" },
             "amount": { "type": "number" },
-            "unit": { "$ref": "#/definitions/ParameterUnit" }
+            "unit": { "$ref": "#/definitions/ParameterUnit" },
+            "relative_steps": { "type": "boolean" }
           },
           "required": ["action", "target", "amount"],
           "additionalProperties": false

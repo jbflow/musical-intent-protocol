@@ -235,6 +235,46 @@ const StructureDeleteDeviceSchema = z
     device_name: z.string(),
   })
   .strict();
+const StructureSelectClipSchema = z
+  .object({ action: z.literal("select_clip"), target: TargetRefSchema })
+  .strict();
+const StructureRenameClipSchema = z
+  .object({
+    action: z.literal("rename_clip"),
+    target: TargetRefSchema,
+    name: z.string(),
+  })
+  .strict();
+const StructureDeleteClipSchema = z
+  .object({ action: z.literal("delete_clip"), target: TargetRefSchema })
+  .strict();
+const StructureDuplicateClipSchema = z
+  .object({
+    action: z.literal("duplicate_clip"),
+    target: TargetRefSchema,
+    name: z.string().optional(),
+  })
+  .strict();
+const StructureSelectSceneSchema = z
+  .object({ action: z.literal("select_scene"), target: TargetRefSchema })
+  .strict();
+const StructureDeleteSceneSchema = z
+  .object({ action: z.literal("delete_scene"), target: TargetRefSchema })
+  .strict();
+const StructureRenameSceneSchema = z
+  .object({
+    action: z.literal("rename_scene"),
+    target: TargetRefSchema,
+    name: z.string(),
+  })
+  .strict();
+const StructureDuplicateSceneSchema = z
+  .object({
+    action: z.literal("duplicate_scene"),
+    target: TargetRefSchema,
+    name: z.string().optional(),
+  })
+  .strict();
 
 export const StructureIntentSchema = z.union([
   StructureCreateTrackSchema,
@@ -252,6 +292,14 @@ export const StructureIntentSchema = z.union([
   StructureSelectDeviceSchema,
   StructureRenameDeviceSchema,
   StructureDeleteDeviceSchema,
+  StructureSelectClipSchema,
+  StructureRenameClipSchema,
+  StructureDeleteClipSchema,
+  StructureDuplicateClipSchema,
+  StructureSelectSceneSchema,
+  StructureDeleteSceneSchema,
+  StructureRenameSceneSchema,
+  StructureDuplicateSceneSchema,
 ]);
 
 const MusicQuantizeSchema = z
@@ -654,12 +702,16 @@ const parametersFields = {
   amount: z.number(),
   unit: z.enum(parameterUnitValues).optional(),
 };
+const relativeParametersFields = {
+  ...parametersFields,
+  relative_steps: z.boolean().optional(),
+};
 
 const ParametersIncreaseSchema = z
-  .object({ action: z.literal("increase"), ...parametersFields })
+  .object({ action: z.literal("increase"), ...relativeParametersFields })
   .strict();
 const ParametersDecreaseSchema = z
-  .object({ action: z.literal("decrease"), ...parametersFields })
+  .object({ action: z.literal("decrease"), ...relativeParametersFields })
   .strict();
 const ParametersSetSchema = z
   .object({ action: z.literal("set"), ...parametersFields })
