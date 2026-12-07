@@ -18,7 +18,7 @@ New versions are added in versioned folders under src (`src/v0_2`, `src/v0_3`). 
 ## Domains (v0.3)
 
 - **transport**: play/stop/record/locate/tempo/time signature/loop/metronome
-- **structure**: create/select/arm/mute/solo/load device/rename/duplicate/remove
+- **structure**: create Audio, MIDI, and Return tracks; select/arm/mute/solo/load device/rename/duplicate/remove
 - **music**: editing operations (quantize/transpose/key signature) plus note-level add/remove/edit
 - **harmony**: 12-TET pitch language (keys, scales, chords, progressions, ranges)
 - **rhythm**: groove/swing/subdivision/density/pattern/timing humanization

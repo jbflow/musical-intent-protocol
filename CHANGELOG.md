@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Allow role-less track creation and add `return` as a `create_track` type.
+
 ## 0.3.0
 
 - Add the `parameters` domain (`increase`, `decrease`, `set`) for explicit device-parameter control.

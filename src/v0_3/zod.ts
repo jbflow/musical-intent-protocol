@@ -160,8 +160,8 @@ export const TransportIntentSchema = z.union([
 const StructureCreateTrackSchema = z
   .object({
     action: z.literal("create_track"),
-    role: z.enum(roleValues),
-    type: z.enum(["audio", "midi"]).optional(),
+    role: z.enum(roleValues).optional(),
+    type: z.enum(["audio", "midi", "return"]).optional(),
   })
   .strict();
 const StructureRenameTrackSchema = z

@@ -47,6 +47,8 @@ const intents: Array<{ name: string; intent: Intent }> = [
   { name: "transport.loop_off", intent: { domain: "transport", intent: { action: "loop_off" } } },
   { name: "transport.set_loop", intent: { domain: "transport", intent: { action: "set_loop", startBars: 2, lengthBars: 4 } } },
   { name: "structure.create_track", intent: { domain: "structure", intent: { action: "create_track", role: "bass", type: "audio" } } },
+  { name: "structure.create_midi_track", intent: { domain: "structure", intent: { action: "create_track", type: "midi" } } },
+  { name: "structure.create_return_track", intent: { domain: "structure", intent: { action: "create_track", type: "return" } } },
   { name: "structure.rename_track", intent: { domain: "structure", intent: { action: "rename_track", target, name: "Low Bass" } } },
   { name: "structure.duplicate_track", intent: { domain: "structure", intent: { action: "duplicate_track", target, name: "Bass Copy" } } },
   { name: "structure.remove_track", intent: { domain: "structure", intent: { action: "remove_track", target } } },

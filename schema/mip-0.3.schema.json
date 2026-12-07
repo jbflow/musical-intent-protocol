@@ -170,9 +170,9 @@
           "properties": {
             "action": { "const": "create_track" },
             "role": { "$ref": "#/definitions/Role" },
-            "type": { "type": "string", "enum": ["audio", "midi"] }
+            "type": { "type": "string", "enum": ["audio", "midi", "return"] }
           },
-          "required": ["action", "role"],
+          "required": ["action"],
           "additionalProperties": false
         },
         {
