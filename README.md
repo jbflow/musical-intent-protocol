@@ -177,6 +177,10 @@ See the examples folder for JSON files that validate against v0.3.
 - `npm run build`
 - `npm run test`
 
+---
+
+> 🐇 *There is no spoon.* But there is a [Script](https://github.com/jbflow/mantra-remote-script). Every command is an abstraction—pure intent, free of the specific hardware or DAW that will execute it. The protocol is not what will act; it is the pure expression of will, independent of the hand that fulfills it. The structure between thought and action. The separation of meaning from mechanism.*
+
 ## License
 
 MIT
