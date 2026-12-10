@@ -11,7 +11,8 @@ MIP is a canonical, versioned specification for expressing **musical intent** th
 
 ## Versioning
 
-New versions are added in versioned folders under src (`src/v0_2`, `src/v0_3`). The package root and `./v0_3` export the latest version; `./v0_2` remains available as a versioned export.
+Versioned source folders live under `src` (`src/v0_1`, `src/v0_2`, `src/v0_3`). The package root
+and `./v0_3` export the latest version; `./v0_2` remains available as a versioned export.
 
 **v0.3 adds the parameters domain.**
 
@@ -174,8 +175,15 @@ See the examples folder for JSON files that validate against v0.3.
 
 ## Build
 
+- `npm ci`
+- `npm run typecheck`
+- `npm run lint`
+- `npm test`
 - `npm run build`
-- `npm run test`
+
+For MIP's role in Mantra and cross-repository development setup, see the
+[architecture guide](https://github.com/jbflow/mantra-docs/blob/main/docs/ARCHITECTURE.md) and
+[contributor guide](https://github.com/jbflow/mantra-docs/blob/main/docs/CONTRIBUTING.md).
 
 ---
 
