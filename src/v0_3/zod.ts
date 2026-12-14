@@ -88,6 +88,14 @@ export const TargetRefSchema: z.ZodType<TargetRef> = z
     clip_id: z.string().optional(),
     scene_name: z.string().optional(),
     scene_id: z.string().optional(),
+    device_name: z.string().optional(),
+    device_id: z.string().optional(),
+    chain_name: z.string().optional(),
+    chain_id: z.string().optional(),
+    cue_name: z.string().optional(),
+    cue_id: z.string().optional(),
+    index: z.number().int().nonnegative().optional(),
+    clip_slot_index: z.number().int().nonnegative().optional(),
   })
   .strict();
 
@@ -140,6 +148,26 @@ const TransportSetLoopSchema = z
     lengthBars: z.number(),
   })
   .strict();
+const TransportUndoSchema = z.object({ action: z.literal("undo") }).strict();
+const TransportRedoSchema = z.object({ action: z.literal("redo") }).strict();
+const TransportCreateLocatorSchema = z
+  .object({
+    action: z.literal("create_locator"),
+    target: TargetRefSchema.optional(),
+    name: z.string().min(1),
+    bars: z.number().nonnegative().optional(),
+    beats: z.number().nonnegative().optional(),
+  })
+  .strict();
+const TransportRenameLocatorSchema = z
+  .object({ action: z.literal("rename_locator"), target: TargetRefSchema, name: z.string().min(1) })
+  .strict();
+const TransportDeleteLocatorSchema = z
+  .object({ action: z.literal("delete_locator"), target: TargetRefSchema })
+  .strict();
+const TransportLocateCueSchema = z
+  .object({ action: z.literal("locate_cue"), target: TargetRefSchema })
+  .strict();
 
 export const TransportIntentSchema = z.union([
   TransportPlaySchema,
@@ -155,6 +183,33 @@ export const TransportIntentSchema = z.union([
   TransportLoopOnSchema,
   TransportLoopOffSchema,
   TransportSetLoopSchema,
+  TransportUndoSchema,
+  TransportRedoSchema,
+  TransportCreateLocatorSchema,
+  TransportRenameLocatorSchema,
+  TransportDeleteLocatorSchema,
+  TransportLocateCueSchema,
+]);
+
+const TrackPlacementSchema = z.union([
+  z.object({ index: z.number().int().nonnegative() }).strict(),
+  z.object({
+    relative_to: TargetRefSchema,
+    placement: z.enum(["before", "after"]),
+  }).strict(),
+]);
+
+const ClipLocationSchema = z.union([
+  z.object({
+    view: z.literal("session"),
+    target: TargetRefSchema,
+    slot_index: z.number().int().nonnegative(),
+  }).strict(),
+  z.object({
+    view: z.literal("arrangement"),
+    target: TargetRefSchema,
+    start_beats: z.number().nonnegative(),
+  }).strict(),
 ]);
 
 const StructureCreateTrackSchema = z
@@ -205,6 +260,31 @@ const StructureSoloSchema = z
 const StructureUnsoloSchema = z
   .object({ action: z.literal("unsolo"), target: TargetRefSchema })
   .strict();
+const StructureMoveTrackSchema = z
+  .object({ action: z.literal("move_track"), target: TargetRefSchema, destination: TrackPlacementSchema })
+  .strict();
+const StructureGroupTracksSchema = z
+  .object({ action: z.literal("group_tracks"), targets: z.array(TargetRefSchema).min(2), name: z.string().min(1).optional() })
+  .strict();
+const StructureTrackMonitoringSchema = z
+  .object({
+    action: z.literal("set_track_monitoring"),
+    target: TargetRefSchema,
+    mode: z.enum(["auto", "in", "off"]),
+  })
+  .strict();
+const StructureTrackRoutingSchema = z
+  .object({
+    action: z.literal("set_track_routing"),
+    target: TargetRefSchema,
+    direction: z.enum(["input", "output"]),
+    routing: z.string().min(1),
+    channel: z.string().min(1).optional(),
+  })
+  .strict();
+const StructureTrackVisibilitySchema = z
+  .object({ action: z.literal("set_track_visibility"), target: TargetRefSchema, visible: z.boolean() })
+  .strict();
 const StructureLoadDeviceSchema = z
   .object({
     action: z.literal("load_device"),
@@ -235,6 +315,63 @@ const StructureDeleteDeviceSchema = z
     device_name: z.string(),
   })
   .strict();
+const StructureDuplicateDeviceSchema = z
+  .object({
+    action: z.literal("duplicate_device"),
+    target: TargetRefSchema,
+    device_name: z.string().min(1),
+  })
+  .strict();
+const StructureMoveDeviceSchema = z
+  .object({
+    action: z.literal("move_device"),
+    target: TargetRefSchema,
+    device_name: z.string().min(1),
+    destination: z.union([
+      z.object({ track: TargetRefSchema, index: z.number().int().nonnegative() }).strict(),
+      z.object({ index: z.number().int().nonnegative() }).strict(),
+    ]),
+  })
+  .strict();
+const StructureCreateRackSchema = z
+  .object({
+    action: z.literal("create_rack"),
+    target: TargetRefSchema,
+    kind: z.enum(["audio", "midi", "instrument"]),
+    name: z.string().min(1).optional(),
+  })
+  .strict();
+const StructureSelectChainSchema = z
+  .object({ action: z.literal("select_chain"), target: TargetRefSchema, chain_name: z.string().min(1) })
+  .strict();
+const StructureMoveChainSchema = z
+  .object({
+    action: z.literal("move_chain"),
+    target: TargetRefSchema,
+    chain_name: z.string().min(1),
+    index: z.number().int().nonnegative(),
+  })
+  .strict();
+const StructureDuplicateChainSchema = z
+  .object({
+    action: z.literal("duplicate_chain"),
+    target: TargetRefSchema,
+    chain_name: z.string().min(1),
+    name: z.string().min(1).optional(),
+  })
+  .strict();
+const StructureDeleteChainSchema = z
+  .object({ action: z.literal("delete_chain"), target: TargetRefSchema, chain_name: z.string().min(1) })
+  .strict();
+const StructureSetMacroSchema = z
+  .object({
+    action: z.literal("set_macro"),
+    target: TargetRefSchema,
+    macro: z.union([z.number().int().positive(), z.string().min(1)]),
+    value: z.number().min(0).max(1),
+    device_name: z.string().min(1).optional(),
+  })
+  .strict();
 const StructureSelectClipSchema = z
   .object({ action: z.literal("select_clip"), target: TargetRefSchema })
   .strict();
@@ -253,8 +390,45 @@ const StructureDuplicateClipSchema = z
     action: z.literal("duplicate_clip"),
     target: TargetRefSchema,
     name: z.string().optional(),
+    location: ClipLocationSchema.optional(),
   })
   .strict();
+const StructureCreateClipSchema = z
+  .object({
+    action: z.literal("create_clip"),
+    location: ClipLocationSchema,
+    kind: z.enum(["midi", "audio"]),
+    length_beats: z.number().positive(),
+    name: z.string().min(1).optional(),
+  })
+  .strict();
+const StructureMoveClipSchema = z
+  .object({
+    action: z.literal("move_clip"),
+    target: TargetRefSchema,
+    location: ClipLocationSchema,
+  })
+  .strict();
+const StructureSetClipPropertiesSchema = z
+  .object({
+    action: z.literal("set_clip_properties"),
+    target: TargetRefSchema,
+    loop: z.boolean().optional(),
+    start_beats: z.number().nonnegative().optional(),
+    end_beats: z.number().positive().optional(),
+    loop_start_beats: z.number().nonnegative().optional(),
+    loop_end_beats: z.number().positive().optional(),
+    quantization: z.string().min(1).optional(),
+  })
+  .strict()
+  .refine((value) => [
+    value.loop,
+    value.start_beats,
+    value.end_beats,
+    value.loop_start_beats,
+    value.loop_end_beats,
+    value.quantization,
+  ].some((field) => field !== undefined), "At least one clip property is required");
 const StructureSelectSceneSchema = z
   .object({ action: z.literal("select_scene"), target: TargetRefSchema })
   .strict();
@@ -273,6 +447,21 @@ const StructureDuplicateSceneSchema = z
     action: z.literal("duplicate_scene"),
     target: TargetRefSchema,
     name: z.string().optional(),
+    index: z.number().int().nonnegative().optional(),
+  })
+  .strict();
+const StructureCreateSceneSchema = z
+  .object({
+    action: z.literal("create_scene"),
+    index: z.number().int().nonnegative().optional(),
+    name: z.string().min(1).optional(),
+  })
+  .strict();
+const StructureMoveSceneSchema = z
+  .object({
+    action: z.literal("move_scene"),
+    target: TargetRefSchema,
+    index: z.number().int().nonnegative(),
   })
   .strict();
 
@@ -288,18 +477,36 @@ export const StructureIntentSchema = z.union([
   StructureUnmuteSchema,
   StructureSoloSchema,
   StructureUnsoloSchema,
+  StructureMoveTrackSchema,
+  StructureGroupTracksSchema,
+  StructureTrackMonitoringSchema,
+  StructureTrackRoutingSchema,
+  StructureTrackVisibilitySchema,
   StructureLoadDeviceSchema,
   StructureSelectDeviceSchema,
   StructureRenameDeviceSchema,
   StructureDeleteDeviceSchema,
+  StructureDuplicateDeviceSchema,
+  StructureMoveDeviceSchema,
+  StructureCreateRackSchema,
+  StructureSelectChainSchema,
+  StructureMoveChainSchema,
+  StructureDuplicateChainSchema,
+  StructureDeleteChainSchema,
+  StructureSetMacroSchema,
   StructureSelectClipSchema,
+  StructureCreateClipSchema,
   StructureRenameClipSchema,
   StructureDeleteClipSchema,
   StructureDuplicateClipSchema,
+  StructureMoveClipSchema,
+  StructureSetClipPropertiesSchema,
+  StructureCreateSceneSchema,
   StructureSelectSceneSchema,
   StructureDeleteSceneSchema,
   StructureRenameSceneSchema,
   StructureDuplicateSceneSchema,
+  StructureMoveSceneSchema,
 ]);
 
 const MusicQuantizeSchema = z
@@ -370,6 +577,7 @@ const NoteEventSchema = z
     duration_beats: z.number().positive(),
     velocity: z.number().min(0).max(1).optional(),
     channel: z.number().int().min(1).max(16).optional(),
+    probability: z.number().min(0).max(1).optional(),
   })
   .strict();
 
@@ -400,6 +608,7 @@ const NoteOperationSchema = z.union([
   z.object({ type: z.literal("set_duration"), duration_beats: z.number().positive() }).strict(),
   z.object({ type: z.literal("set_start"), start_beats: z.number() }).strict(),
   z.object({ type: z.literal("set_pitch"), pitch: z.string() }).strict(),
+  z.object({ type: z.literal("set_probability"), probability: z.number().min(0).max(1) }).strict(),
   z.object({ type: z.literal("transpose"), semitones: z.number().int() }).strict(),
   z.object({ type: z.literal("quantize"), strength: z.number().min(0).max(1) }).strict(),
   z.object({ type: z.literal("humanize"), amount: z.number().min(0).max(1) }).strict(),
@@ -550,10 +759,30 @@ const PerformanceTriggerClipSchema = z
     clip_name: z.string(),
   })
   .strict();
+const PerformanceStopClipSchema = z
+  .object({ action: z.literal("stop_clip"), target: TargetRefSchema })
+  .strict();
+const PerformanceStopSceneSchema = z
+  .object({ action: z.literal("stop_scene"), target: TargetRefSchema })
+  .strict();
+const PerformanceStopAllClipsSchema = z
+  .object({ action: z.literal("stop_all_clips") })
+  .strict();
+const PerformanceRecordClipSchema = z
+  .object({
+    action: z.literal("record_clip"),
+    target: TargetRefSchema,
+    length_beats: z.number().positive().optional(),
+  })
+  .strict();
 
 export const PerformanceIntentSchema = z.union([
   PerformanceTriggerSceneSchema,
   PerformanceTriggerClipSchema,
+  PerformanceStopClipSchema,
+  PerformanceStopSceneSchema,
+  PerformanceStopAllClipsSchema,
+  PerformanceRecordClipSchema,
 ]);
 
 export const TimbreChangeSchema: z.ZodType<TimbreChange> = z
@@ -723,6 +952,22 @@ export const ParametersIntentSchema = z.union([
   ParametersSetSchema,
 ]);
 
+export const BrowserIntentSchema = z.union([
+  z.object({ action: z.literal("navigate"), path: z.string().min(1) }).strict(),
+  z.object({ action: z.literal("back") }).strict(),
+  z.object({
+    action: z.literal("search"),
+    query: z.string().min(1),
+    category: z.enum(["instruments", "effects", "samples", "presets", "packs", "all"]).optional(),
+  }).strict(),
+  z.object({ action: z.literal("select"), item: z.union([z.string().min(1), z.number().int().positive()]) }).strict(),
+  z.object({
+    action: z.literal("load"),
+    target: TargetRefSchema,
+    item: z.union([z.string().min(1), z.number().int().positive()]).optional(),
+  }).strict(),
+]);
+
 export const IntentSchema = z.discriminatedUnion("domain", [
   z.object({ domain: z.literal("transport"), intent: TransportIntentSchema }).strict(),
   z.object({ domain: z.literal("structure"), intent: StructureIntentSchema }).strict(),
@@ -739,6 +984,7 @@ export const IntentSchema = z.discriminatedUnion("domain", [
   z.object({ domain: z.literal("time_point"), intent: TimePointIntentSchema }).strict(),
   z.object({ domain: z.literal("timbre"), intent: TimbreIntentSchema }).strict(),
   z.object({ domain: z.literal("parameters"), intent: ParametersIntentSchema }).strict(),
+  z.object({ domain: z.literal("browser"), intent: BrowserIntentSchema }).strict(),
 ]);
 
 export const IntentOrArraySchema = z.union([
@@ -895,6 +1141,16 @@ export const EnvelopeSchema = z.discriminatedUnion("domain", [
       source: z.enum(sourceValues),
       domain: z.literal("parameters"),
       intent: ParametersIntentSchema,
+    })
+    .strict(),
+  z
+    .object({
+      version: z.literal("0.3"),
+      id: z.string(),
+      timestamp: z.number(),
+      source: z.enum(sourceValues),
+      domain: z.literal("browser"),
+      intent: BrowserIntentSchema,
     })
     .strict(),
 ]);

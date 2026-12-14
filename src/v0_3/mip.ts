@@ -17,7 +17,8 @@ export type Domain =
   | "instrumentation"
   | "time_point"
   | "timbre"
-  | "parameters";
+  | "parameters"
+  | "browser";
 
 export type Role =
   | "drums"
@@ -82,6 +83,14 @@ export interface TargetRef {
   clip_id?: string;
   scene_name?: string;
   scene_id?: string;
+  device_name?: string;
+  device_id?: string;
+  chain_name?: string;
+  chain_id?: string;
+  cue_name?: string;
+  cue_id?: string;
+  index?: number;
+  clip_slot_index?: number;
 }
 
 export type TransportIntent =
@@ -97,7 +106,21 @@ export type TransportIntent =
   | { action: "metronome_off" }
   | { action: "loop_on" }
   | { action: "loop_off" }
-  | { action: "set_loop"; startBars: number; lengthBars: number };
+  | { action: "set_loop"; startBars: number; lengthBars: number }
+  | { action: "undo" }
+  | { action: "redo" }
+  | { action: "create_locator"; target?: TargetRef; name: string; bars?: number; beats?: number }
+  | { action: "rename_locator"; target: TargetRef; name: string }
+  | { action: "delete_locator"; target: TargetRef }
+  | { action: "locate_cue"; target: TargetRef };
+
+export type TrackPlacement =
+  | { index: number }
+  | { relative_to: TargetRef; placement: "before" | "after" };
+
+export type ClipLocation =
+  | { view: "session"; target: TargetRef; slot_index: number }
+  | { view: "arrangement"; target: TargetRef; start_beats: number };
 
 export type StructureIntent =
   | { action: "create_track"; role?: Role; type?: "audio" | "midi" | "return" }
@@ -111,18 +134,68 @@ export type StructureIntent =
   | { action: "unmute"; target: TargetRef }
   | { action: "solo"; target: TargetRef }
   | { action: "unsolo"; target: TargetRef }
+  | { action: "move_track"; target: TargetRef; destination: TrackPlacement }
+  | { action: "group_tracks"; targets: TargetRef[]; name?: string }
+  | { action: "set_track_monitoring"; target: TargetRef; mode: "auto" | "in" | "off" }
+  | {
+      action: "set_track_routing";
+      target: TargetRef;
+      direction: "input" | "output";
+      routing: string;
+      channel?: string;
+    }
+  | { action: "set_track_visibility"; target: TargetRef; visible: boolean }
   | { action: "load_device"; target: TargetRef; device: string; kind: "instrument" | "effect" }
   | { action: "select_device"; target: TargetRef; device_name: string }
   | { action: "rename_device"; target: TargetRef; device_name: string; name: string }
   | { action: "delete_device"; target: TargetRef; device_name: string }
+  | { action: "duplicate_device"; target: TargetRef; device_name: string }
+  | {
+      action: "move_device";
+      target: TargetRef;
+      device_name: string;
+      destination: { track: TargetRef; index: number } | { index: number };
+    }
+  | { action: "create_rack"; target: TargetRef; kind: "audio" | "midi" | "instrument"; name?: string }
+  | { action: "select_chain"; target: TargetRef; chain_name: string }
+  | { action: "move_chain"; target: TargetRef; chain_name: string; index: number }
+  | { action: "duplicate_chain"; target: TargetRef; chain_name: string; name?: string }
+  | { action: "delete_chain"; target: TargetRef; chain_name: string }
+  | {
+      action: "set_macro";
+      target: TargetRef;
+      macro: number | string;
+      value: number;
+      device_name?: string;
+    }
   | { action: "select_clip"; target: TargetRef }
+  | {
+      action: "create_clip";
+      location: ClipLocation;
+      kind: "midi" | "audio";
+      length_beats: number;
+      name?: string;
+    }
   | { action: "rename_clip"; target: TargetRef; name: string }
   | { action: "delete_clip"; target: TargetRef }
-  | { action: "duplicate_clip"; target: TargetRef; name?: string }
+  | { action: "duplicate_clip"; target: TargetRef; name?: string; location?: ClipLocation }
+  | { action: "move_clip"; target: TargetRef; location: ClipLocation }
+  | {
+      action: "set_clip_properties";
+      target: TargetRef;
+      loop?: boolean;
+      start_beats?: number;
+      end_beats?: number;
+      loop_start_beats?: number;
+      loop_end_beats?: number;
+      quantization?: string;
+    }
+  | { action: "create_scene"; index?: number; name?: string }
   | { action: "select_scene"; target: TargetRef }
   | { action: "rename_scene"; target: TargetRef; name: string }
   | { action: "delete_scene"; target: TargetRef }
-  | { action: "duplicate_scene"; target: TargetRef; name?: string };
+  | { action: "duplicate_scene"; target: TargetRef; name?: string; index?: number }
+  | { action: "move_scene"; target: TargetRef; index: number };
 
 export interface NoteEvent {
   note_id?: string;
@@ -131,6 +204,7 @@ export interface NoteEvent {
   duration_beats: number;
   velocity?: number;
   channel?: number;
+  probability?: number;
 }
 
 export interface NoteSelection {
@@ -152,6 +226,7 @@ export type NoteOperation =
   | { type: "set_duration"; duration_beats: number }
   | { type: "set_start"; start_beats: number }
   | { type: "set_pitch"; pitch: string }
+  | { type: "set_probability"; probability: number }
   | { type: "transpose"; semitones: number }
   | { type: "quantize"; strength: number }
   | { type: "humanize"; amount: number };
@@ -238,7 +313,11 @@ export type RhythmIntent =
 
 export type PerformanceIntent =
   | { action: "trigger_scene"; scene_name: string }
-  | { action: "trigger_clip"; target: TargetRef; clip_name: string };
+  | { action: "trigger_clip"; target: TargetRef; clip_name: string }
+  | { action: "stop_clip"; target: TargetRef }
+  | { action: "stop_scene"; target: TargetRef }
+  | { action: "stop_all_clips" }
+  | { action: "record_clip"; target: TargetRef; length_beats?: number };
 
 export type TimbreAttribute =
   | "warmth"
@@ -329,6 +408,13 @@ export type ArticulationIntent = ParameterSeriesIntent;
 export type InstrumentationIntent = ParameterSeriesIntent;
 export type TimePointIntent = ParameterSeriesIntent;
 
+export type BrowserIntent =
+  | { action: "navigate"; path: string }
+  | { action: "back" }
+  | { action: "search"; query: string; category?: "instruments" | "effects" | "samples" | "presets" | "packs" | "all" }
+  | { action: "select"; item: string | number }
+  | { action: "load"; target: TargetRef; item?: string | number };
+
 export type AnalysisIntent =
   | { action: "summarize"; target?: TargetRef; detail?: "brief" | "detailed" }
   | { action: "describe"; target?: TargetRef; focus?: string }
@@ -355,6 +441,7 @@ export type DomainPayloadMap = {
   time_point: TimePointIntent;
   timbre: TimbreIntent;
   parameters: ParametersIntent;
+  browser: BrowserIntent;
 };
 
 export type DomainPayload<D extends Domain> = DomainPayloadMap[D];
@@ -374,7 +461,8 @@ export type Intent =
   | { domain: "instrumentation"; intent: InstrumentationIntent }
   | { domain: "time_point"; intent: TimePointIntent }
   | { domain: "timbre"; intent: TimbreIntent }
-  | { domain: "parameters"; intent: ParametersIntent };
+  | { domain: "parameters"; intent: ParametersIntent }
+  | { domain: "browser"; intent: BrowserIntent };
 
 export type Envelope<D extends Domain = Domain> = {
   version: Version;

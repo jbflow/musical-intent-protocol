@@ -4,10 +4,24 @@
   "title": "Musical Intent Protocol v0.3",
   "description": "Versioned, DAW-agnostic representation of musical intent.",
   "oneOf": [
-    { "$ref": "#/definitions/Intent" },
-    { "type": "array", "items": { "$ref": "#/definitions/Intent" } },
-    { "$ref": "#/definitions/Envelope" },
-    { "type": "array", "items": { "$ref": "#/definitions/Envelope" } }
+    {
+      "$ref": "#/definitions/Intent"
+    },
+    {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Intent"
+      }
+    },
+    {
+      "$ref": "#/definitions/Envelope"
+    },
+    {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Envelope"
+      }
+    }
   ],
   "definitions": {
     "Version": {
@@ -16,7 +30,14 @@
     },
     "Source": {
       "type": "string",
-      "enum": ["ui", "speech", "api", "midi", "osc", "test"]
+      "enum": [
+        "ui",
+        "speech",
+        "api",
+        "midi",
+        "osc",
+        "test"
+      ]
     },
     "Domain": {
       "type": "string",
@@ -35,7 +56,8 @@
         "instrumentation",
         "time_point",
         "timbre",
-        "parameters"
+        "parameters",
+        "browser"
       ]
     },
     "Role": {
@@ -86,79 +108,368 @@
     },
     "RoleCategory": {
       "type": "string",
-      "enum": ["rhythm", "bass", "harmony", "melody", "vocal", "texture", "fx", "utility"]
+      "enum": [
+        "rhythm",
+        "bass",
+        "harmony",
+        "melody",
+        "vocal",
+        "texture",
+        "fx",
+        "utility"
+      ]
     },
     "TargetRef": {
       "type": "object",
       "properties": {
-        "role": { "$ref": "#/definitions/Role" },
-        "role_category": { "$ref": "#/definitions/RoleCategory" },
-        "role_detail": { "type": "string" },
-        "track_name": { "type": "string" },
-        "track_id": { "type": "string" },
-        "clip_name": { "type": "string" },
-        "clip_id": { "type": "string" },
-        "scene_name": { "type": "string" },
-        "scene_id": { "type": "string" }
+        "role": {
+          "$ref": "#/definitions/Role"
+        },
+        "role_category": {
+          "$ref": "#/definitions/RoleCategory"
+        },
+        "role_detail": {
+          "type": "string"
+        },
+        "track_name": {
+          "type": "string"
+        },
+        "track_id": {
+          "type": "string"
+        },
+        "clip_name": {
+          "type": "string"
+        },
+        "clip_id": {
+          "type": "string"
+        },
+        "scene_name": {
+          "type": "string"
+        },
+        "scene_id": {
+          "type": "string"
+        },
+        "device_name": {
+          "type": "string"
+        },
+        "device_id": {
+          "type": "string"
+        },
+        "chain_name": {
+          "type": "string"
+        },
+        "chain_id": {
+          "type": "string"
+        },
+        "cue_name": {
+          "type": "string"
+        },
+        "cue_id": {
+          "type": "string"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "clip_slot_index": {
+          "type": "integer",
+          "minimum": 0
+        }
       },
       "additionalProperties": false
     },
     "TransportIntent": {
       "oneOf": [
-        { "type": "object", "properties": { "action": { "const": "play" } }, "required": ["action"], "additionalProperties": false },
-        { "type": "object", "properties": { "action": { "const": "stop" } }, "required": ["action"], "additionalProperties": false },
-        { "type": "object", "properties": { "action": { "const": "record" } }, "required": ["action"], "additionalProperties": false },
-        { "type": "object", "properties": { "action": { "const": "toggle_record" } }, "required": ["action"], "additionalProperties": false },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "locate" },
-            "bars": { "type": "number" },
-            "beats": { "type": "number" }
+            "action": {
+              "const": "play"
+            }
           },
-          "required": ["action", "bars"],
+          "required": [
+            "action"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "locate" },
-            "timecode": { "type": "string" }
+            "action": {
+              "const": "stop"
+            }
           },
-          "required": ["action", "timecode"],
+          "required": [
+            "action"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_tempo" },
-            "bpm": { "type": "number" }
+            "action": {
+              "const": "record"
+            }
           },
-          "required": ["action", "bpm"],
+          "required": [
+            "action"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_time_signature" },
-            "numerator": { "type": "integer", "minimum": 1 },
-            "denominator": { "type": "integer", "minimum": 1 }
+            "action": {
+              "const": "toggle_record"
+            }
           },
-          "required": ["action", "numerator", "denominator"],
+          "required": [
+            "action"
+          ],
           "additionalProperties": false
         },
-        { "type": "object", "properties": { "action": { "const": "metronome_on" } }, "required": ["action"], "additionalProperties": false },
-        { "type": "object", "properties": { "action": { "const": "metronome_off" } }, "required": ["action"], "additionalProperties": false },
-        { "type": "object", "properties": { "action": { "const": "loop_on" } }, "required": ["action"], "additionalProperties": false },
-        { "type": "object", "properties": { "action": { "const": "loop_off" } }, "required": ["action"], "additionalProperties": false },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_loop" },
-            "startBars": { "type": "number" },
-            "lengthBars": { "type": "number" }
+            "action": {
+              "const": "locate"
+            },
+            "bars": {
+              "type": "number"
+            },
+            "beats": {
+              "type": "number"
+            }
           },
-          "required": ["action", "startBars", "lengthBars"],
+          "required": [
+            "action",
+            "bars"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "locate"
+            },
+            "timecode": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "timecode"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "set_tempo"
+            },
+            "bpm": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "action",
+            "bpm"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "set_time_signature"
+            },
+            "numerator": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "denominator": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "action",
+            "numerator",
+            "denominator"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "metronome_on"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "metronome_off"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "loop_on"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "loop_off"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "set_loop"
+            },
+            "startBars": {
+              "type": "number"
+            },
+            "lengthBars": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "action",
+            "startBars",
+            "lengthBars"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "undo"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "redo"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "create_locator"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "name": {
+              "type": "string"
+            },
+            "bars": {
+              "type": "number",
+              "minimum": 0
+            },
+            "beats": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "action",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "rename_locator"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "delete_locator"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
+          },
+          "required": [
+            "action",
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "locate_cue"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
+          },
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         }
       ]
@@ -168,221 +479,937 @@
         {
           "type": "object",
           "properties": {
-            "action": { "const": "create_track" },
-            "role": { "$ref": "#/definitions/Role" },
-            "type": { "type": "string", "enum": ["audio", "midi", "return"] }
+            "action": {
+              "const": "create_track"
+            },
+            "role": {
+              "$ref": "#/definitions/Role"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "audio",
+                "midi",
+                "return"
+              ]
+            }
           },
-          "required": ["action"],
+          "required": [
+            "action"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "rename_track" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "name": { "type": "string" }
+            "action": {
+              "const": "rename_track"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "name": {
+              "type": "string"
+            }
           },
-          "required": ["action", "target", "name"],
+          "required": [
+            "action",
+            "target",
+            "name"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "duplicate_track" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "name": { "type": "string" }
+            "action": {
+              "const": "duplicate_track"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "name": {
+              "type": "string"
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "remove_track" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "remove_track"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "select_track" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "select_track"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "arm_track" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "arm_track"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "disarm_track" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "disarm_track"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "mute" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "mute"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "unmute" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "unmute"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "solo" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "solo"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "unsolo" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "unsolo"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "load_device" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "device": { "type": "string" },
-            "kind": { "type": "string", "enum": ["instrument", "effect"] }
+            "action": {
+              "const": "load_device"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "device": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "instrument",
+                "effect"
+              ]
+            }
           },
-          "required": ["action", "target", "device", "kind"],
+          "required": [
+            "action",
+            "target",
+            "device",
+            "kind"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "select_device" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "device_name": { "type": "string" }
+            "action": {
+              "const": "select_device"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "device_name": {
+              "type": "string"
+            }
           },
-          "required": ["action", "target", "device_name"],
+          "required": [
+            "action",
+            "target",
+            "device_name"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "rename_device" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "device_name": { "type": "string" },
-            "name": { "type": "string" }
+            "action": {
+              "const": "rename_device"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "device_name": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
           },
-          "required": ["action", "target", "device_name", "name"],
+          "required": [
+            "action",
+            "target",
+            "device_name",
+            "name"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "delete_device" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "device_name": { "type": "string" }
+            "action": {
+              "const": "delete_device"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "device_name": {
+              "type": "string"
+            }
           },
-          "required": ["action", "target", "device_name"],
+          "required": [
+            "action",
+            "target",
+            "device_name"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "select_clip" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "select_clip"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "rename_clip" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "name": { "type": "string" }
+            "action": {
+              "const": "rename_clip"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "name": {
+              "type": "string"
+            }
           },
-          "required": ["action", "target", "name"],
+          "required": [
+            "action",
+            "target",
+            "name"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "delete_clip" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "delete_clip"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "duplicate_clip" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "name": { "type": "string" }
+            "action": {
+              "const": "duplicate_clip"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "name": {
+              "type": "string"
+            },
+            "location": {
+              "$ref": "#/definitions/ClipLocation"
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "select_scene" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "select_scene"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "rename_scene" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "name": { "type": "string" }
+            "action": {
+              "const": "rename_scene"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "name": {
+              "type": "string"
+            }
           },
-          "required": ["action", "target", "name"],
+          "required": [
+            "action",
+            "target",
+            "name"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "delete_scene" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "delete_scene"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "duplicate_scene" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "name": { "type": "string" }
+            "action": {
+              "const": "duplicate_scene"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "name": {
+              "type": "string"
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            }
           },
-          "required": ["action", "target"],
+          "required": [
+            "action",
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "move_track"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "destination": {
+              "$ref": "#/definitions/TrackPlacement"
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "destination"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "group_tracks"
+            },
+            "targets": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/definitions/TargetRef"
+              }
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "targets"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "set_track_monitoring"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "mode": {
+              "enum": [
+                "auto",
+                "in",
+                "off"
+              ]
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "set_track_routing"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "direction": {
+              "enum": [
+                "input",
+                "output"
+              ]
+            },
+            "routing": {
+              "type": "string"
+            },
+            "channel": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "direction",
+            "routing"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "set_track_visibility"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "visible": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "visible"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "duplicate_device"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "device_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "device_name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "move_device"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "device_name": {
+              "type": "string"
+            },
+            "destination": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "track": {
+                      "$ref": "#/definitions/TargetRef"
+                    },
+                    "index": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "track",
+                    "index"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "index": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "index"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "device_name",
+            "destination"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "create_rack"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "kind": {
+              "enum": [
+                "audio",
+                "midi",
+                "instrument"
+              ]
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "select_chain"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "chain_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "chain_name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "move_chain"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "chain_name": {
+              "type": "string"
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "chain_name",
+            "index"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "duplicate_chain"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "chain_name": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "chain_name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "delete_chain"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "chain_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "chain_name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "set_macro"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "macro": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "device_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "macro",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "create_clip"
+            },
+            "location": {
+              "$ref": "#/definitions/ClipLocation"
+            },
+            "kind": {
+              "enum": [
+                "midi",
+                "audio"
+              ]
+            },
+            "length_beats": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "location",
+            "kind",
+            "length_beats"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "move_clip"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "location": {
+              "$ref": "#/definitions/ClipLocation"
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "location"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "set_clip_properties"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "loop": {
+              "type": "boolean"
+            },
+            "start_beats": {
+              "type": "number",
+              "minimum": 0
+            },
+            "end_beats": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "loop_start_beats": {
+              "type": "number",
+              "minimum": 0
+            },
+            "loop_end_beats": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "quantization": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "target"
+          ],
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "required": [
+                "loop"
+              ]
+            },
+            {
+              "required": [
+                "start_beats"
+              ]
+            },
+            {
+              "required": [
+                "end_beats"
+              ]
+            },
+            {
+              "required": [
+                "loop_start_beats"
+              ]
+            },
+            {
+              "required": [
+                "loop_end_beats"
+              ]
+            },
+            {
+              "required": [
+                "quantization"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "create_scene"
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "move_scene"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "index"
+          ],
           "additionalProperties": false
         }
       ]
@@ -392,66 +1419,135 @@
         {
           "type": "object",
           "properties": {
-            "action": { "const": "quantize" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "strength": { "type": "number", "minimum": 0, "maximum": 1 }
+            "action": {
+              "const": "quantize"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "strength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
           },
-          "required": ["action", "target", "strength"],
+          "required": [
+            "action",
+            "target",
+            "strength"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "transpose" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "semitones": { "type": "integer" }
+            "action": {
+              "const": "transpose"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "semitones": {
+              "type": "integer"
+            }
           },
-          "required": ["action", "target", "semitones"],
+          "required": [
+            "action",
+            "target",
+            "semitones"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_key_signature" },
-            "key": { "type": "string" },
-            "scale": { "type": "string", "enum": ["major", "minor"] }
+            "action": {
+              "const": "set_key_signature"
+            },
+            "key": {
+              "type": "string"
+            },
+            "scale": {
+              "type": "string",
+              "enum": [
+                "major",
+                "minor"
+              ]
+            }
           },
-          "required": ["action", "key", "scale"],
+          "required": [
+            "action",
+            "key",
+            "scale"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "add_notes" },
-            "target": { "$ref": "#/definitions/TargetRef" },
+            "action": {
+              "const": "add_notes"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
             "notes": {
               "type": "array",
               "minItems": 1,
-              "items": { "$ref": "#/definitions/NoteEvent" }
+              "items": {
+                "$ref": "#/definitions/NoteEvent"
+              }
             }
           },
-          "required": ["action", "target", "notes"],
+          "required": [
+            "action",
+            "target",
+            "notes"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "remove_notes" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "selection": { "$ref": "#/definitions/NoteSelection" }
+            "action": {
+              "const": "remove_notes"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "selection": {
+              "$ref": "#/definitions/NoteSelection"
+            }
           },
-          "required": ["action", "target", "selection"],
+          "required": [
+            "action",
+            "target",
+            "selection"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "edit_notes" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "selection": { "$ref": "#/definitions/NoteSelection" },
-            "operation": { "$ref": "#/definitions/NoteOperation" }
+            "action": {
+              "const": "edit_notes"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "selection": {
+              "$ref": "#/definitions/NoteSelection"
+            },
+            "operation": {
+              "$ref": "#/definitions/NoteOperation"
+            }
           },
-          "required": ["action", "target", "selection", "operation"],
+          "required": [
+            "action",
+            "target",
+            "selection",
+            "operation"
+          ],
           "additionalProperties": false
         }
       ]
@@ -459,38 +1555,97 @@
     "NoteEvent": {
       "type": "object",
       "properties": {
-        "note_id": { "type": "string" },
-        "pitch": { "type": "string" },
-        "start_beats": { "type": "number" },
-        "duration_beats": { "type": "number", "exclusiveMinimum": 0 },
-        "velocity": { "type": "number", "minimum": 0, "maximum": 1 },
-        "channel": { "type": "integer", "minimum": 1, "maximum": 16 }
+        "note_id": {
+          "type": "string"
+        },
+        "pitch": {
+          "type": "string"
+        },
+        "start_beats": {
+          "type": "number"
+        },
+        "duration_beats": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "velocity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "channel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
       },
-      "required": ["pitch", "start_beats", "duration_beats"],
+      "required": [
+        "pitch",
+        "start_beats",
+        "duration_beats"
+      ],
       "additionalProperties": false
     },
     "NoteSelection": {
       "type": "object",
       "properties": {
-        "note_ids": { "type": "array", "items": { "type": "string" } },
-        "pitches": { "type": "array", "items": { "type": "string" } },
-        "pitch_classes": { "type": "array", "items": { "$ref": "#/definitions/PitchClass" } },
+        "note_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pitches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pitch_classes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PitchClass"
+          }
+        },
         "time_range": {
           "type": "object",
           "properties": {
-            "start_beats": { "type": "number" },
-            "end_beats": { "type": "number" }
+            "start_beats": {
+              "type": "number"
+            },
+            "end_beats": {
+              "type": "number"
+            }
           },
-          "required": ["start_beats", "end_beats"],
+          "required": [
+            "start_beats",
+            "end_beats"
+          ],
           "additionalProperties": false
         },
         "velocity_range": {
           "type": "object",
           "properties": {
-            "min": { "type": "number", "minimum": 0, "maximum": 1 },
-            "max": { "type": "number", "minimum": 0, "maximum": 1 }
+            "min": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
           },
-          "required": ["min", "max"],
+          "required": [
+            "min",
+            "max"
+          ],
           "additionalProperties": false
         }
       },
@@ -501,71 +1656,163 @@
         {
           "type": "object",
           "properties": {
-            "type": { "const": "set_velocity" },
-            "velocity": { "type": "number", "minimum": 0, "maximum": 1 }
+            "type": {
+              "const": "set_velocity"
+            },
+            "velocity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
           },
-          "required": ["type", "velocity"],
+          "required": [
+            "type",
+            "velocity"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "type": { "const": "set_duration" },
-            "duration_beats": { "type": "number", "exclusiveMinimum": 0 }
+            "type": {
+              "const": "set_duration"
+            },
+            "duration_beats": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
           },
-          "required": ["type", "duration_beats"],
+          "required": [
+            "type",
+            "duration_beats"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "type": { "const": "set_start" },
-            "start_beats": { "type": "number" }
+            "type": {
+              "const": "set_start"
+            },
+            "start_beats": {
+              "type": "number"
+            }
           },
-          "required": ["type", "start_beats"],
+          "required": [
+            "type",
+            "start_beats"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "type": { "const": "set_pitch" },
-            "pitch": { "type": "string" }
+            "type": {
+              "const": "set_pitch"
+            },
+            "pitch": {
+              "type": "string"
+            }
           },
-          "required": ["type", "pitch"],
+          "required": [
+            "type",
+            "pitch"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "type": { "const": "transpose" },
-            "semitones": { "type": "integer" }
+            "type": {
+              "const": "transpose"
+            },
+            "semitones": {
+              "type": "integer"
+            }
           },
-          "required": ["type", "semitones"],
+          "required": [
+            "type",
+            "semitones"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "type": { "const": "quantize" },
-            "strength": { "type": "number", "minimum": 0, "maximum": 1 }
+            "type": {
+              "const": "quantize"
+            },
+            "strength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
           },
-          "required": ["type", "strength"],
+          "required": [
+            "type",
+            "strength"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "type": { "const": "humanize" },
-            "amount": { "type": "number", "minimum": 0, "maximum": 1 }
+            "type": {
+              "const": "humanize"
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
           },
-          "required": ["type", "amount"],
+          "required": [
+            "type",
+            "amount"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "set_probability"
+            },
+            "probability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "type",
+            "probability"
+          ],
           "additionalProperties": false
         }
       ]
     },
     "PitchClass": {
       "type": "string",
-      "enum": ["C", "C#", "Db", "D", "D#", "Eb", "E", "F", "F#", "Gb", "G", "G#", "Ab", "A", "A#", "Bb", "B"]
+      "enum": [
+        "C",
+        "C#",
+        "Db",
+        "D",
+        "D#",
+        "Eb",
+        "E",
+        "F",
+        "F#",
+        "Gb",
+        "G",
+        "G#",
+        "Ab",
+        "A",
+        "A#",
+        "Bb",
+        "B"
+      ]
     },
     "ScaleType": {
       "type": "string",
@@ -592,43 +1839,93 @@
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_key" },
-            "tonic": { "$ref": "#/definitions/PitchClass" },
-            "scale": { "$ref": "#/definitions/ScaleType" }
+            "action": {
+              "const": "set_key"
+            },
+            "tonic": {
+              "$ref": "#/definitions/PitchClass"
+            },
+            "scale": {
+              "$ref": "#/definitions/ScaleType"
+            }
           },
-          "required": ["action", "tonic", "scale"],
+          "required": [
+            "action",
+            "tonic",
+            "scale"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_chord" },
-            "chord": { "type": "string" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "set_chord"
+            },
+            "chord": {
+              "type": "string"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "chord"],
+          "required": [
+            "action",
+            "chord"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_chord_progression" },
-            "progression": { "type": "array", "minItems": 1, "items": { "type": "string" } },
-            "notation": { "type": "string", "enum": ["roman", "symbols"] },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "set_chord_progression"
+            },
+            "progression": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "notation": {
+              "type": "string",
+              "enum": [
+                "roman",
+                "symbols"
+              ]
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "progression"],
+          "required": [
+            "action",
+            "progression"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_pitch_range" },
-            "low": { "type": "string" },
-            "high": { "type": "string" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "set_pitch_range"
+            },
+            "low": {
+              "type": "string"
+            },
+            "high": {
+              "type": "string"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "low", "high"],
+          "required": [
+            "action",
+            "low",
+            "high"
+          ],
           "additionalProperties": false
         }
       ]
@@ -638,64 +1935,138 @@
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_groove" },
-            "groove": { "type": "string", "enum": ["straight", "swing", "shuffle", "triplet", "dotted"] },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "set_groove"
+            },
+            "groove": {
+              "type": "string",
+              "enum": [
+                "straight",
+                "swing",
+                "shuffle",
+                "triplet",
+                "dotted"
+              ]
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "groove"],
+          "required": [
+            "action",
+            "groove"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_swing" },
-            "amount": { "type": "number", "minimum": 0, "maximum": 1 },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "set_swing"
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "amount"],
+          "required": [
+            "action",
+            "amount"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_subdivision" },
+            "action": {
+              "const": "set_subdivision"
+            },
             "subdivision": {
               "type": "string",
-              "enum": ["1/1", "1/2", "1/4", "1/8", "1/16", "1/32", "1/8T", "1/16T"]
+              "enum": [
+                "1/1",
+                "1/2",
+                "1/4",
+                "1/8",
+                "1/16",
+                "1/32",
+                "1/8T",
+                "1/16T"
+              ]
             },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "subdivision"],
+          "required": [
+            "action",
+            "subdivision"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_rhythm_pattern" },
-            "pattern": { "type": "string" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "set_rhythm_pattern"
+            },
+            "pattern": {
+              "type": "string"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "pattern"],
+          "required": [
+            "action",
+            "pattern"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_density" },
-            "density": { "type": "number", "minimum": 0, "maximum": 1 },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "set_density"
+            },
+            "density": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "density"],
+          "required": [
+            "action",
+            "density"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "humanize_timing" },
-            "amount": { "type": "number", "minimum": 0, "maximum": 1 },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "humanize_timing"
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "amount"],
+          "required": [
+            "action",
+            "amount"
+          ],
           "additionalProperties": false
         }
       ]
@@ -705,20 +2076,101 @@
         {
           "type": "object",
           "properties": {
-            "action": { "const": "trigger_scene" },
-            "scene_name": { "type": "string" }
+            "action": {
+              "const": "trigger_scene"
+            },
+            "scene_name": {
+              "type": "string"
+            }
           },
-          "required": ["action", "scene_name"],
+          "required": [
+            "action",
+            "scene_name"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "trigger_clip" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "clip_name": { "type": "string" }
+            "action": {
+              "const": "trigger_clip"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "clip_name": {
+              "type": "string"
+            }
           },
-          "required": ["action", "target", "clip_name"],
+          "required": [
+            "action",
+            "target",
+            "clip_name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "stop_clip"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
+          },
+          "required": [
+            "action",
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "stop_scene"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
+          },
+          "required": [
+            "action",
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "stop_all_clips"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "record_clip"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "length_beats": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         }
       ]
@@ -739,10 +2191,19 @@
     "TimbreChange": {
       "type": "object",
       "properties": {
-        "attribute": { "$ref": "#/definitions/TimbreAttribute" },
-        "amount": { "type": "number", "minimum": -1, "maximum": 1 }
+        "attribute": {
+          "$ref": "#/definitions/TimbreAttribute"
+        },
+        "amount": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
       },
-      "required": ["attribute", "amount"],
+      "required": [
+        "attribute",
+        "amount"
+      ],
       "additionalProperties": false
     },
     "TimbreIntent": {
@@ -750,53 +2211,123 @@
         {
           "type": "object",
           "properties": {
-            "action": { "const": "adjust" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "attribute": { "$ref": "#/definitions/TimbreAttribute" },
-            "amount": { "type": "number", "minimum": -1, "maximum": 1 },
-            "intensity": { "type": "number", "minimum": 0, "maximum": 1 },
-            "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
-            "adjectives": { "type": "array", "items": { "type": "string" } }
+            "action": {
+              "const": "adjust"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "attribute": {
+              "$ref": "#/definitions/TimbreAttribute"
+            },
+            "amount": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "adjectives": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           },
-          "required": ["action", "attribute", "amount"],
+          "required": [
+            "action",
+            "attribute",
+            "amount"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "adjust_many" },
-            "target": { "$ref": "#/definitions/TargetRef" },
+            "action": {
+              "const": "adjust_many"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
             "changes": {
               "type": "array",
               "minItems": 1,
-              "items": { "$ref": "#/definitions/TimbreChange" }
+              "items": {
+                "$ref": "#/definitions/TimbreChange"
+              }
             }
           },
-          "required": ["action", "changes"],
+          "required": [
+            "action",
+            "changes"
+          ],
           "additionalProperties": false
         }
       ]
     },
     "ParameterUnit": {
       "type": "string",
-      "enum": ["db", "hz", "ms", "%"]
+      "enum": [
+        "db",
+        "hz",
+        "ms",
+        "%"
+      ]
     },
     "ParametersTarget": {
       "type": "object",
       "properties": {
-        "role": { "$ref": "#/definitions/Role" },
-        "role_detail": { "type": "string" },
-        "track_name": { "type": "string" },
-        "track_id": { "type": "string" },
-        "index": { "type": "integer", "minimum": 0 },
-        "device_name": { "type": "string" },
-        "device_index": { "type": "integer", "minimum": 0 },
-        "parameter_name": { "type": "string" },
-        "parameter_index": { "type": "integer", "minimum": 0 }
+        "role": {
+          "$ref": "#/definitions/Role"
+        },
+        "role_detail": {
+          "type": "string"
+        },
+        "track_name": {
+          "type": "string"
+        },
+        "track_id": {
+          "type": "string"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "device_name": {
+          "type": "string"
+        },
+        "device_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parameter_name": {
+          "type": "string"
+        },
+        "parameter_index": {
+          "type": "integer",
+          "minimum": 0
+        }
       },
       "anyOf": [
-        { "required": ["parameter_name"] },
-        { "required": ["parameter_index"] }
+        {
+          "required": [
+            "parameter_name"
+          ]
+        },
+        {
+          "required": [
+            "parameter_index"
+          ]
+        }
       ],
       "additionalProperties": false
     },
@@ -805,36 +2336,76 @@
         {
           "type": "object",
           "properties": {
-            "action": { "const": "increase" },
-            "target": { "$ref": "#/definitions/ParametersTarget" },
-            "amount": { "type": "number" },
-            "unit": { "$ref": "#/definitions/ParameterUnit" },
-            "relative_steps": { "type": "boolean" }
+            "action": {
+              "const": "increase"
+            },
+            "target": {
+              "$ref": "#/definitions/ParametersTarget"
+            },
+            "amount": {
+              "type": "number"
+            },
+            "unit": {
+              "$ref": "#/definitions/ParameterUnit"
+            },
+            "relative_steps": {
+              "type": "boolean"
+            }
           },
-          "required": ["action", "target", "amount"],
+          "required": [
+            "action",
+            "target",
+            "amount"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "decrease" },
-            "target": { "$ref": "#/definitions/ParametersTarget" },
-            "amount": { "type": "number" },
-            "unit": { "$ref": "#/definitions/ParameterUnit" },
-            "relative_steps": { "type": "boolean" }
+            "action": {
+              "const": "decrease"
+            },
+            "target": {
+              "$ref": "#/definitions/ParametersTarget"
+            },
+            "amount": {
+              "type": "number"
+            },
+            "unit": {
+              "$ref": "#/definitions/ParameterUnit"
+            },
+            "relative_steps": {
+              "type": "boolean"
+            }
           },
-          "required": ["action", "target", "amount"],
+          "required": [
+            "action",
+            "target",
+            "amount"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set" },
-            "target": { "$ref": "#/definitions/ParametersTarget" },
-            "amount": { "type": "number" },
-            "unit": { "$ref": "#/definitions/ParameterUnit" }
+            "action": {
+              "const": "set"
+            },
+            "target": {
+              "$ref": "#/definitions/ParametersTarget"
+            },
+            "amount": {
+              "type": "number"
+            },
+            "unit": {
+              "$ref": "#/definitions/ParameterUnit"
+            }
           },
-          "required": ["action", "target", "amount"],
+          "required": [
+            "action",
+            "target",
+            "amount"
+          ],
           "additionalProperties": false
         }
       ]
@@ -844,104 +2415,225 @@
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_value" },
-            "value": { "oneOf": [{ "type": "string" }, { "type": "number" }] },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "set_value"
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "value"],
+          "required": [
+            "action",
+            "value"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "set_series" },
+            "action": {
+              "const": "set_series"
+            },
             "series": {
               "type": "array",
               "minItems": 1,
-              "items": { "oneOf": [{ "type": "string" }, { "type": "number" }] }
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
             },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "series"],
+          "required": [
+            "action",
+            "series"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "transform_series" },
+            "action": {
+              "const": "transform_series"
+            },
             "operation": {
               "type": "string",
-              "enum": ["invert", "retrograde", "rotate", "shuffle", "stretch", "compress"]
+              "enum": [
+                "invert",
+                "retrograde",
+                "rotate",
+                "shuffle",
+                "stretch",
+                "compress"
+              ]
             },
-            "amount": { "type": "number" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "amount": {
+              "type": "number"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "operation"],
+          "required": [
+            "action",
+            "operation"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "map" },
-            "source": { "type": "string" },
-            "destination": { "type": "string" },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "action": {
+              "const": "map"
+            },
+            "source": {
+              "type": "string"
+            },
+            "destination": {
+              "type": "string"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "source", "destination"],
+          "required": [
+            "action",
+            "source",
+            "destination"
+          ],
           "additionalProperties": false
         }
       ]
     },
-    "PitchIntent": { "$ref": "#/definitions/ParameterSeriesIntent" },
-    "DurationIntent": { "$ref": "#/definitions/ParameterSeriesIntent" },
-    "DynamicsIntent": { "$ref": "#/definitions/ParameterSeriesIntent" },
-    "ArticulationIntent": { "$ref": "#/definitions/ParameterSeriesIntent" },
-    "InstrumentationIntent": { "$ref": "#/definitions/ParameterSeriesIntent" },
-    "TimePointIntent": { "$ref": "#/definitions/ParameterSeriesIntent" },
+    "PitchIntent": {
+      "$ref": "#/definitions/ParameterSeriesIntent"
+    },
+    "DurationIntent": {
+      "$ref": "#/definitions/ParameterSeriesIntent"
+    },
+    "DynamicsIntent": {
+      "$ref": "#/definitions/ParameterSeriesIntent"
+    },
+    "ArticulationIntent": {
+      "$ref": "#/definitions/ParameterSeriesIntent"
+    },
+    "InstrumentationIntent": {
+      "$ref": "#/definitions/ParameterSeriesIntent"
+    },
+    "TimePointIntent": {
+      "$ref": "#/definitions/ParameterSeriesIntent"
+    },
     "AnalysisIntent": {
       "oneOf": [
         {
           "type": "object",
           "properties": {
-            "action": { "const": "summarize" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "detail": { "type": "string", "enum": ["brief", "detailed"] }
+            "action": {
+              "const": "summarize"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "detail": {
+              "type": "string",
+              "enum": [
+                "brief",
+                "detailed"
+              ]
+            }
           },
-          "required": ["action"],
+          "required": [
+            "action"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "describe" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "focus": { "type": "string" }
+            "action": {
+              "const": "describe"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "focus": {
+              "type": "string"
+            }
           },
-          "required": ["action"],
+          "required": [
+            "action"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "query" },
-            "question": { "type": "string" },
-            "target": { "$ref": "#/definitions/TargetRef" },
-            "format": { "type": "string", "enum": ["text", "json"] }
+            "action": {
+              "const": "query"
+            },
+            "question": {
+              "type": "string"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "text",
+                "json"
+              ]
+            }
           },
-          "required": ["action", "question"],
+          "required": [
+            "action",
+            "question"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "action": { "const": "list" },
+            "action": {
+              "const": "list"
+            },
             "kind": {
               "type": "string",
-              "enum": ["tracks", "clips", "scenes", "devices", "notes", "automation"]
+              "enum": [
+                "tracks",
+                "clips",
+                "scenes",
+                "devices",
+                "notes",
+                "automation"
+              ]
             },
-            "target": { "$ref": "#/definitions/TargetRef" }
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            }
           },
-          "required": ["action", "kind"],
+          "required": [
+            "action",
+            "kind"
+          ],
           "additionalProperties": false
         }
       ]
@@ -951,136 +2643,257 @@
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "transport" },
-            "intent": { "$ref": "#/definitions/TransportIntent" }
+            "domain": {
+              "const": "transport"
+            },
+            "intent": {
+              "$ref": "#/definitions/TransportIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "structure" },
-            "intent": { "$ref": "#/definitions/StructureIntent" }
+            "domain": {
+              "const": "structure"
+            },
+            "intent": {
+              "$ref": "#/definitions/StructureIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "music" },
-            "intent": { "$ref": "#/definitions/MusicIntent" }
+            "domain": {
+              "const": "music"
+            },
+            "intent": {
+              "$ref": "#/definitions/MusicIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "harmony" },
-            "intent": { "$ref": "#/definitions/HarmonyIntent" }
+            "domain": {
+              "const": "harmony"
+            },
+            "intent": {
+              "$ref": "#/definitions/HarmonyIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "rhythm" },
-            "intent": { "$ref": "#/definitions/RhythmIntent" }
+            "domain": {
+              "const": "rhythm"
+            },
+            "intent": {
+              "$ref": "#/definitions/RhythmIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "performance" },
-            "intent": { "$ref": "#/definitions/PerformanceIntent" }
+            "domain": {
+              "const": "performance"
+            },
+            "intent": {
+              "$ref": "#/definitions/PerformanceIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "analysis" },
-            "intent": { "$ref": "#/definitions/AnalysisIntent" }
+            "domain": {
+              "const": "analysis"
+            },
+            "intent": {
+              "$ref": "#/definitions/AnalysisIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "pitch" },
-            "intent": { "$ref": "#/definitions/PitchIntent" }
+            "domain": {
+              "const": "pitch"
+            },
+            "intent": {
+              "$ref": "#/definitions/PitchIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "duration" },
-            "intent": { "$ref": "#/definitions/DurationIntent" }
+            "domain": {
+              "const": "duration"
+            },
+            "intent": {
+              "$ref": "#/definitions/DurationIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "dynamics" },
-            "intent": { "$ref": "#/definitions/DynamicsIntent" }
+            "domain": {
+              "const": "dynamics"
+            },
+            "intent": {
+              "$ref": "#/definitions/DynamicsIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "articulation" },
-            "intent": { "$ref": "#/definitions/ArticulationIntent" }
+            "domain": {
+              "const": "articulation"
+            },
+            "intent": {
+              "$ref": "#/definitions/ArticulationIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "instrumentation" },
-            "intent": { "$ref": "#/definitions/InstrumentationIntent" }
+            "domain": {
+              "const": "instrumentation"
+            },
+            "intent": {
+              "$ref": "#/definitions/InstrumentationIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "time_point" },
-            "intent": { "$ref": "#/definitions/TimePointIntent" }
+            "domain": {
+              "const": "time_point"
+            },
+            "intent": {
+              "$ref": "#/definitions/TimePointIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "timbre" },
-            "intent": { "$ref": "#/definitions/TimbreIntent" }
+            "domain": {
+              "const": "timbre"
+            },
+            "intent": {
+              "$ref": "#/definitions/TimbreIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "domain": { "const": "parameters" },
-            "intent": { "$ref": "#/definitions/ParametersIntent" }
+            "domain": {
+              "const": "parameters"
+            },
+            "intent": {
+              "$ref": "#/definitions/ParametersIntent"
+            }
           },
-          "required": ["domain", "intent"],
+          "required": [
+            "domain",
+            "intent"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "domain": {
+              "const": "browser"
+            },
+            "intent": {
+              "$ref": "#/definitions/BrowserIntent"
+            }
+          },
+          "required": [
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         }
       ]
@@ -1090,196 +2903,704 @@
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "transport" },
-            "intent": { "$ref": "#/definitions/TransportIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "transport"
+            },
+            "intent": {
+              "$ref": "#/definitions/TransportIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "structure" },
-            "intent": { "$ref": "#/definitions/StructureIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "structure"
+            },
+            "intent": {
+              "$ref": "#/definitions/StructureIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "music" },
-            "intent": { "$ref": "#/definitions/MusicIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "music"
+            },
+            "intent": {
+              "$ref": "#/definitions/MusicIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "harmony" },
-            "intent": { "$ref": "#/definitions/HarmonyIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "harmony"
+            },
+            "intent": {
+              "$ref": "#/definitions/HarmonyIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "rhythm" },
-            "intent": { "$ref": "#/definitions/RhythmIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "rhythm"
+            },
+            "intent": {
+              "$ref": "#/definitions/RhythmIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "performance" },
-            "intent": { "$ref": "#/definitions/PerformanceIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "performance"
+            },
+            "intent": {
+              "$ref": "#/definitions/PerformanceIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "analysis" },
-            "intent": { "$ref": "#/definitions/AnalysisIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "analysis"
+            },
+            "intent": {
+              "$ref": "#/definitions/AnalysisIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "pitch" },
-            "intent": { "$ref": "#/definitions/PitchIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "pitch"
+            },
+            "intent": {
+              "$ref": "#/definitions/PitchIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "duration" },
-            "intent": { "$ref": "#/definitions/DurationIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "duration"
+            },
+            "intent": {
+              "$ref": "#/definitions/DurationIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "dynamics" },
-            "intent": { "$ref": "#/definitions/DynamicsIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "dynamics"
+            },
+            "intent": {
+              "$ref": "#/definitions/DynamicsIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "articulation" },
-            "intent": { "$ref": "#/definitions/ArticulationIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "articulation"
+            },
+            "intent": {
+              "$ref": "#/definitions/ArticulationIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "instrumentation" },
-            "intent": { "$ref": "#/definitions/InstrumentationIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "instrumentation"
+            },
+            "intent": {
+              "$ref": "#/definitions/InstrumentationIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "time_point" },
-            "intent": { "$ref": "#/definitions/TimePointIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "time_point"
+            },
+            "intent": {
+              "$ref": "#/definitions/TimePointIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "timbre" },
-            "intent": { "$ref": "#/definitions/TimbreIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "timbre"
+            },
+            "intent": {
+              "$ref": "#/definitions/TimbreIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "parameters" },
-            "intent": { "$ref": "#/definitions/ParametersIntent" }
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "parameters"
+            },
+            "intent": {
+              "$ref": "#/definitions/ParametersIntent"
+            }
           },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "$ref": "#/definitions/Version"
+            },
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "source": {
+              "$ref": "#/definitions/Source"
+            },
+            "domain": {
+              "const": "browser"
+            },
+            "intent": {
+              "$ref": "#/definitions/BrowserIntent"
+            }
+          },
+          "required": [
+            "version",
+            "id",
+            "timestamp",
+            "source",
+            "domain",
+            "intent"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "TrackPlacement": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "index"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "relative_to": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "placement": {
+              "enum": [
+                "before",
+                "after"
+              ]
+            }
+          },
+          "required": [
+            "relative_to",
+            "placement"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ClipLocation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "view": {
+              "const": "session"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "slot_index": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "view",
+            "target",
+            "slot_index"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "view": {
+              "const": "arrangement"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "start_beats": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "view",
+            "target",
+            "start_beats"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "BrowserIntent": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "navigate"
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "back"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "search"
+            },
+            "query": {
+              "type": "string"
+            },
+            "category": {
+              "enum": [
+                "instruments",
+                "effects",
+                "samples",
+                "presets",
+                "packs",
+                "all"
+              ]
+            }
+          },
+          "required": [
+            "action",
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "select"
+            },
+            "item": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              ]
+            }
+          },
+          "required": [
+            "action",
+            "item"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "load"
+            },
+            "target": {
+              "$ref": "#/definitions/TargetRef"
+            },
+            "item": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              ]
+            }
+          },
+          "required": [
+            "action",
+            "target"
+          ],
           "additionalProperties": false
         }
       ]
