@@ -384,6 +384,48 @@
           },
           "required": ["action", "target"],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "create_scene" },
+            "name": { "type": "string" }
+          },
+          "required": ["action"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "create_clip" },
+            "target": { "$ref": "#/definitions/TargetRef" },
+            "slot": { "type": "integer", "minimum": 1, "description": "1-based index of an empty clip slot on the MIDI track." },
+            "length_beats": { "type": "number", "exclusiveMinimum": 0 },
+            "name": { "type": "string" }
+          },
+          "required": ["action", "target", "slot", "length_beats"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "move_device" },
+            "target": { "$ref": "#/definitions/TargetRef" },
+            "device_index": { "type": "integer", "minimum": 0 },
+            "device_name": { "type": "string" },
+            "to_index": { "type": "integer", "minimum": 0, "description": "Absolute 0-based position on the same track." },
+            "direction": { "type": "string", "enum": ["left", "right"] }
+          },
+          "required": ["action", "target"],
+          "oneOf": [
+            { "required": ["device_index"] },
+            { "required": ["device_name"] }
+          ],
+          "anyOf": [
+            { "required": ["to_index"] },
+            { "required": ["direction"] }
+          ],
+          "additionalProperties": false
         }
       ]
     },

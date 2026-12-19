@@ -275,6 +275,37 @@ const StructureDuplicateSceneSchema = z
     name: z.string().optional(),
   })
   .strict();
+const StructureCreateSceneSchema = z
+  .object({
+   action: z.literal("create_scene"),
+   name: z.string().optional(),
+  })
+  .strict();
+const StructureCreateClipSchema = z
+  .object({
+   action: z.literal("create_clip"),
+   target: TargetRefSchema,
+   slot: z.number().int().min(1),
+   length_beats: z.number().positive(),
+   name: z.string().optional(),
+  })
+  .strict();
+const StructureMoveDeviceSchema = z
+  .object({
+   action: z.literal("move_device"),
+   target: TargetRefSchema,
+   device_index: z.number().int().min(0).optional(),
+   device_name: z.string().optional(),
+   to_index: z.number().int().min(0).optional(),
+   direction: z.enum(["left", "right"]).optional(),
+  })
+  .strict()
+  .refine((v) => (v.device_index === undefined) !== (v.device_name === undefined), {
+   message: "Exactly one of device_index or device_name is required",
+  })
+  .refine((v) => (v.to_index === undefined) !== (v.direction === undefined), {
+   message: "Exactly one of to_index or direction is required",
+  });
 
 export const StructureIntentSchema = z.union([
   StructureCreateTrackSchema,
@@ -300,6 +331,9 @@ export const StructureIntentSchema = z.union([
   StructureDeleteSceneSchema,
   StructureRenameSceneSchema,
   StructureDuplicateSceneSchema,
+  StructureCreateSceneSchema,
+  StructureCreateClipSchema,
+  StructureMoveDeviceSchema,
 ]);
 
 const MusicQuantizeSchema = z

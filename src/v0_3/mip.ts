@@ -122,7 +122,13 @@ export type StructureIntent =
   | { action: "select_scene"; target: TargetRef }
   | { action: "rename_scene"; target: TargetRef; name: string }
   | { action: "delete_scene"; target: TargetRef }
-  | { action: "duplicate_scene"; target: TargetRef; name?: string };
+  | { action: "duplicate_scene"; target: TargetRef; name?: string }
+  | { action: "create_scene"; name?: string }
+  | { action: "create_clip"; target: TargetRef; slot: number; length_beats: number; name?: string }
+  | { action: "move_device"; target: TargetRef; device_index: number; to_index: number }
+  | { action: "move_device"; target: TargetRef; device_name: string; to_index: number }
+  | { action: "move_device"; target: TargetRef; device_index: number; direction: "left" | "right" }
+  | { action: "move_device"; target: TargetRef; device_name: string; direction: "left" | "right" };
 
 export interface NoteEvent {
   note_id?: string;
