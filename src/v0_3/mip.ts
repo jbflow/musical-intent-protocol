@@ -17,8 +17,7 @@ export type Domain =
   | "instrumentation"
   | "time_point"
   | "timbre"
-  | "parameters"
-  | "mixer";
+  | "parameters";
 
 export type Role =
   | "drums"
@@ -310,18 +309,6 @@ export type ParametersIntent =
 
 export type ParameterValue = string | number;
 
-/**
- * Mixer controls. `volume`, `pan`, and `send` each support increase, decrease, and set.
- * `send_index` or `send_name` select which send when `control` is `send`.
- * `increase`/`decrease` apply `amount` as a relative delta; `set` applies `display_value` absolutely.
- */
-export type MixerControl = "volume" | "pan" | "send";
-
-export type MixerIntent =
-  | { action: "increase"; target: TargetRef; control: MixerControl; send_index?: number; send_name?: string; amount: number }
-  | { action: "decrease"; target: TargetRef; control: MixerControl; send_index?: number; send_name?: string; amount: number }
-  | { action: "set"; target: TargetRef; control: MixerControl; send_index?: number; send_name?: string; display_value: number };
-
 export type SeriesTransformOperation =
   | "invert"
   | "retrograde"
@@ -374,7 +361,6 @@ export type DomainPayloadMap = {
   time_point: TimePointIntent;
   timbre: TimbreIntent;
   parameters: ParametersIntent;
-  mixer: MixerIntent;
 };
 
 export type DomainPayload<D extends Domain> = DomainPayloadMap[D];
@@ -394,8 +380,7 @@ export type Intent =
   | { domain: "instrumentation"; intent: InstrumentationIntent }
   | { domain: "time_point"; intent: TimePointIntent }
   | { domain: "timbre"; intent: TimbreIntent }
-  | { domain: "parameters"; intent: ParametersIntent }
-  | { domain: "mixer"; intent: MixerIntent };
+  | { domain: "parameters"; intent: ParametersIntent };
 
 export type Envelope<D extends Domain = Domain> = {
   version: Version;

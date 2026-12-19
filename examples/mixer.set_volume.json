@@ -1,9 +1,0 @@
-{
-  "domain": "mixer",
-  "intent": {
-    "action": "set",
-    "target": { "track_name": "Lead Vocal" },
-    "control": "volume",
-    "display_value": -6
-  }
-}
