@@ -665,9 +665,6 @@ export const ParameterSeriesIntentSchema = z.union([
   ParameterMapSchema,
 ]);
 
-export const PitchIntentSchema = ParameterSeriesIntentSchema;
-export const DurationIntentSchema = ParameterSeriesIntentSchema;
-export const DynamicsIntentSchema = ParameterSeriesIntentSchema;
 export const ArticulationIntentSchema = ParameterSeriesIntentSchema;
 export const InstrumentationIntentSchema = ParameterSeriesIntentSchema;
 export const TimePointIntentSchema = ParameterSeriesIntentSchema;
@@ -807,9 +804,6 @@ export const IntentSchema = z.discriminatedUnion("domain", [
   z.object({ domain: z.literal("rhythm"), intent: RhythmIntentSchema }).strict(),
   z.object({ domain: z.literal("performance"), intent: PerformanceIntentSchema }).strict(),
   z.object({ domain: z.literal("analysis"), intent: AnalysisIntentSchema }).strict(),
-  z.object({ domain: z.literal("pitch"), intent: PitchIntentSchema }).strict(),
-  z.object({ domain: z.literal("duration"), intent: DurationIntentSchema }).strict(),
-  z.object({ domain: z.literal("dynamics"), intent: DynamicsIntentSchema }).strict(),
   z.object({ domain: z.literal("articulation"), intent: ArticulationIntentSchema }).strict(),
   z.object({ domain: z.literal("instrumentation"), intent: InstrumentationIntentSchema }).strict(),
   z.object({ domain: z.literal("time_point"), intent: TimePointIntentSchema }).strict(),
@@ -892,36 +886,6 @@ export const EnvelopeSchema = z.discriminatedUnion("domain", [
       source: z.enum(sourceValues),
       domain: z.literal("analysis"),
       intent: AnalysisIntentSchema,
-    })
-    .strict(),
-  z
-    .object({
-      version: z.literal("0.3"),
-      id: z.string(),
-      timestamp: z.number(),
-      source: z.enum(sourceValues),
-      domain: z.literal("pitch"),
-      intent: PitchIntentSchema,
-    })
-    .strict(),
-  z
-    .object({
-      version: z.literal("0.3"),
-      id: z.string(),
-      timestamp: z.number(),
-      source: z.enum(sourceValues),
-      domain: z.literal("duration"),
-      intent: DurationIntentSchema,
-    })
-    .strict(),
-  z
-    .object({
-      version: z.literal("0.3"),
-      id: z.string(),
-      timestamp: z.number(),
-      source: z.enum(sourceValues),
-      domain: z.literal("dynamics"),
-      intent: DynamicsIntentSchema,
     })
     .strict(),
   z

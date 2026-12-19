@@ -10,9 +10,6 @@ export type Domain =
   | "rhythm"
   | "performance"
   | "analysis"
-  | "pitch"
-  | "duration"
-  | "dynamics"
   | "articulation"
   | "instrumentation"
   | "time_point"
@@ -341,9 +338,6 @@ export type ParameterSeriesIntent =
     }
   | { action: "map"; source: string; destination: string; target?: TargetRef };
 
-export type PitchIntent = ParameterSeriesIntent;
-export type DurationIntent = ParameterSeriesIntent;
-export type DynamicsIntent = ParameterSeriesIntent;
 export type ArticulationIntent = ParameterSeriesIntent;
 export type InstrumentationIntent = ParameterSeriesIntent;
 export type TimePointIntent = ParameterSeriesIntent;
@@ -366,9 +360,6 @@ export type DomainPayloadMap = {
   rhythm: RhythmIntent;
   performance: PerformanceIntent;
   analysis: AnalysisIntent;
-  pitch: PitchIntent;
-  duration: DurationIntent;
-  dynamics: DynamicsIntent;
   articulation: ArticulationIntent;
   instrumentation: InstrumentationIntent;
   time_point: TimePointIntent;
@@ -387,9 +378,6 @@ export type Intent =
   | { domain: "rhythm"; intent: RhythmIntent }
   | { domain: "performance"; intent: PerformanceIntent }
   | { domain: "analysis"; intent: AnalysisIntent }
-  | { domain: "pitch"; intent: PitchIntent }
-  | { domain: "duration"; intent: DurationIntent }
-  | { domain: "dynamics"; intent: DynamicsIntent }
   | { domain: "articulation"; intent: ArticulationIntent }
   | { domain: "instrumentation"; intent: InstrumentationIntent }
   | { domain: "time_point"; intent: TimePointIntent }

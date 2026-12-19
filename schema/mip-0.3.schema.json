@@ -28,9 +28,6 @@
         "rhythm",
         "performance",
         "analysis",
-        "pitch",
-        "duration",
-        "dynamics",
         "articulation",
         "instrumentation",
         "time_point",
@@ -982,9 +979,6 @@
         }
       ]
     },
-    "PitchIntent": { "$ref": "#/definitions/ParameterSeriesIntent" },
-    "DurationIntent": { "$ref": "#/definitions/ParameterSeriesIntent" },
-    "DynamicsIntent": { "$ref": "#/definitions/ParameterSeriesIntent" },
     "ArticulationIntent": { "$ref": "#/definitions/ParameterSeriesIntent" },
     "InstrumentationIntent": { "$ref": "#/definitions/ParameterSeriesIntent" },
     "TimePointIntent": { "$ref": "#/definitions/ParameterSeriesIntent" },
@@ -1097,33 +1091,6 @@
           "properties": {
             "domain": { "const": "analysis" },
             "intent": { "$ref": "#/definitions/AnalysisIntent" }
-          },
-          "required": ["domain", "intent"],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "domain": { "const": "pitch" },
-            "intent": { "$ref": "#/definitions/PitchIntent" }
-          },
-          "required": ["domain", "intent"],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "domain": { "const": "duration" },
-            "intent": { "$ref": "#/definitions/DurationIntent" }
-          },
-          "required": ["domain", "intent"],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "domain": { "const": "dynamics" },
-            "intent": { "$ref": "#/definitions/DynamicsIntent" }
           },
           "required": ["domain", "intent"],
           "additionalProperties": false
@@ -1273,45 +1240,6 @@
             "source": { "$ref": "#/definitions/Source" },
             "domain": { "const": "analysis" },
             "intent": { "$ref": "#/definitions/AnalysisIntent" }
-          },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "pitch" },
-            "intent": { "$ref": "#/definitions/PitchIntent" }
-          },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "duration" },
-            "intent": { "$ref": "#/definitions/DurationIntent" }
-          },
-          "required": ["version", "id", "timestamp", "source", "domain", "intent"],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "version": { "$ref": "#/definitions/Version" },
-            "id": { "type": "string" },
-            "timestamp": { "type": "number" },
-            "source": { "$ref": "#/definitions/Source" },
-            "domain": { "const": "dynamics" },
-            "intent": { "$ref": "#/definitions/DynamicsIntent" }
           },
           "required": ["version", "id", "timestamp", "source", "domain", "intent"],
           "additionalProperties": false
