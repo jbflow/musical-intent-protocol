@@ -119,6 +119,33 @@ export const analysisQueryExample: Intent = {
   },
 };
 
+export const pitchSeriesExample: Intent = {
+  domain: "pitch",
+  intent: {
+    action: "set_series",
+    series: [0, 2, 5, 7, 11],
+    target: { role: "pad" },
+  },
+};
+
+export const durationSeriesExample: Intent = {
+  domain: "duration",
+  intent: {
+    action: "set_series",
+    series: [1, 0.5, 0.5, 2],
+    target: { role: "pad" },
+  },
+};
+
+export const dynamicsSeriesExample: Intent = {
+  domain: "dynamics",
+  intent: {
+    action: "set_series",
+    series: [0.4, 0.6, 0.5, 0.8],
+    target: { role: "pad" },
+  },
+};
+
 export const articulationSeriesExample: Intent = {
   domain: "articulation",
   intent: {

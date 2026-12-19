@@ -25,6 +25,9 @@ and `./v0_3` export the latest version; `./v0_2` remains available as a versione
 - **rhythm**: groove/swing/subdivision/density/pattern/timing humanization
 - **performance**: trigger clip/scene (reserved for growth)
 - **analysis**: query/summarize/describe/list musical material for AI feedback
+- **pitch**: parameter series for pitch-class or pitch sets (Babbitt-inspired)
+- **duration**: parameter series for durations and rhythmic values
+- **dynamics**: parameter series for intensity/velocity curves
 - **articulation**: parameter series for performance character (legato, staccato, etc.)
 - **instrumentation**: parameter series for instrument/voice assignment
 - **time_point**: parameter series for time-point systems

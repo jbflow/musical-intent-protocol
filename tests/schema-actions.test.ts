@@ -97,7 +97,7 @@ const intents: Array<{ name: string; intent: Intent }> = [
   { name: "mixer.set.volume", intent: { domain: "mixer", intent: { action: "set", target, control: "volume", display_value: -6 } } },
   { name: "mixer.increase.send_index", intent: { domain: "mixer", intent: { action: "increase", target, control: "send", send_index: 0, amount: 3 } } },
   { name: "mixer.set.send_name", intent: { domain: "mixer", intent: { action: "set", target, control: "send", send_name: "Reverb", display_value: -12 } } },
-  ...(["articulation", "instrumentation", "time_point"] as const).flatMap((domain) => [
+  ...(["pitch", "duration", "dynamics", "articulation", "instrumentation", "time_point"] as const).flatMap((domain) => [
     { name: `${domain}.set_value`, intent: { domain, intent: { action: "set_value", value: 1 } } as Intent },
     { name: `${domain}.set_series`, intent: { domain, intent: { action: "set_series", series: [1, "C4"] } } as Intent },
     ...transforms.map((operation) => ({
