@@ -1,6 +1,6 @@
 {
   "name": "musical-intent-protocol",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Canonical, versioned specification for the Musical Intent Protocol (MIP).",
   "license": "MIT",
   "type": "module",
