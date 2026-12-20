@@ -18,6 +18,8 @@ and `./v0_3` export the latest version; `./v0_2` remains available as a versione
 
 ## Domains (v0.3)
 
+### Operational
+
 - **transport**: play/stop/record/locate/tempo/time signature/loop/metronome
 - **structure**: create Audio, MIDI, and Return tracks; select/arm/mute/solo/load device/rename/duplicate/remove
 - **music**: editing operations (quantize/transpose/key signature) plus note-level add/remove/edit
@@ -25,15 +27,20 @@ and `./v0_3` export the latest version; `./v0_2` remains available as a versione
 - **rhythm**: groove/swing/subdivision/density/pattern/timing humanization
 - **performance**: trigger clip/scene (reserved for growth)
 - **analysis**: query/summarize/describe/list musical material for AI feedback
-- **pitch**: parameter series for pitch-class or pitch sets (Babbitt-inspired)
+- **timbre**: perceptual adjectives (warmth, brightness, punch, width, distance, space, energy, tightness)
+- **parameters** (v0.3 only): explicit device-parameter control (increase/decrease/set a named parameter on a named device)
+- **mixer** (v0.3 only): increase/decrease/set volume, pan and send on a named track
+
+### Compositional
+
+These Milton Babbitt-inspired parameter-series domains remain in the contract but are not being expanded or implemented at this stage.
+
+- **pitch**: parameter series for pitch-class or pitch sets
 - **duration**: parameter series for durations and rhythmic values
 - **dynamics**: parameter series for intensity/velocity curves
 - **articulation**: parameter series for performance character (legato, staccato, etc.)
 - **instrumentation**: parameter series for instrument/voice assignment
 - **time_point**: parameter series for time-point systems
-- **timbre**: perceptual adjectives (warmth, brightness, punch, width, distance, space, energy, tightness)
-- **parameters** (v0.3 only): explicit device-parameter control (increase/decrease/set a named parameter on a named device)
-
 ## Roles
 
 Roles cover common production layers while staying host-agnostic. To avoid an endlessly growing list, use:

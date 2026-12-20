@@ -275,6 +275,37 @@ const StructureDuplicateSceneSchema = z
     name: z.string().optional(),
   })
   .strict();
+const StructureCreateSceneSchema = z
+  .object({
+   action: z.literal("create_scene"),
+   name: z.string().optional(),
+  })
+  .strict();
+const StructureCreateClipSchema = z
+  .object({
+   action: z.literal("create_clip"),
+   target: TargetRefSchema,
+   slot: z.number().int().min(1),
+   length_beats: z.number().positive(),
+   name: z.string().optional(),
+  })
+  .strict();
+const StructureMoveDeviceSchema = z
+  .object({
+   action: z.literal("move_device"),
+   target: TargetRefSchema,
+   device_index: z.number().int().min(0).optional(),
+   device_name: z.string().optional(),
+   to_index: z.number().int().min(0).optional(),
+   direction: z.enum(["left", "right"]).optional(),
+  })
+  .strict()
+  .refine((v) => (v.device_index === undefined) !== (v.device_name === undefined), {
+   message: "Exactly one of device_index or device_name is required",
+  })
+  .refine((v) => (v.to_index === undefined) !== (v.direction === undefined), {
+   message: "Exactly one of to_index or direction is required",
+  });
 
 export const StructureIntentSchema = z.union([
   StructureCreateTrackSchema,
@@ -300,6 +331,9 @@ export const StructureIntentSchema = z.union([
   StructureDeleteSceneSchema,
   StructureRenameSceneSchema,
   StructureDuplicateSceneSchema,
+  StructureCreateSceneSchema,
+  StructureCreateClipSchema,
+  StructureMoveDeviceSchema,
 ]);
 
 const MusicQuantizeSchema = z
@@ -723,6 +757,48 @@ export const ParametersIntentSchema = z.union([
   ParametersSetSchema,
 ]);
 
+export const mixerControlValues = ["volume", "pan", "send"] as const;
+
+const mixerSendFields = {
+  send_index: z.number().int().nonnegative().optional(),
+  send_name: z.string().optional(),
+};
+const mixerControlField = { control: z.enum(mixerControlValues) };
+
+const MixerIncreaseSchema = z
+  .object({
+    action: z.literal("increase"),
+    target: TargetRefSchema,
+    ...mixerControlField,
+    ...mixerSendFields,
+    amount: z.number(),
+  })
+  .strict();
+const MixerDecreaseSchema = z
+  .object({
+    action: z.literal("decrease"),
+    target: TargetRefSchema,
+    ...mixerControlField,
+    ...mixerSendFields,
+    amount: z.number(),
+  })
+  .strict();
+const MixerSetSchema = z
+  .object({
+    action: z.literal("set"),
+    target: TargetRefSchema,
+    ...mixerControlField,
+    ...mixerSendFields,
+    display_value: z.number(),
+  })
+  .strict();
+
+export const MixerIntentSchema = z.union([
+  MixerIncreaseSchema,
+  MixerDecreaseSchema,
+  MixerSetSchema,
+]);
+
 export const IntentSchema = z.discriminatedUnion("domain", [
   z.object({ domain: z.literal("transport"), intent: TransportIntentSchema }).strict(),
   z.object({ domain: z.literal("structure"), intent: StructureIntentSchema }).strict(),
@@ -739,6 +815,7 @@ export const IntentSchema = z.discriminatedUnion("domain", [
   z.object({ domain: z.literal("time_point"), intent: TimePointIntentSchema }).strict(),
   z.object({ domain: z.literal("timbre"), intent: TimbreIntentSchema }).strict(),
   z.object({ domain: z.literal("parameters"), intent: ParametersIntentSchema }).strict(),
+  z.object({ domain: z.literal("mixer"), intent: MixerIntentSchema }).strict(),
 ]);
 
 export const IntentOrArraySchema = z.union([
@@ -895,6 +972,16 @@ export const EnvelopeSchema = z.discriminatedUnion("domain", [
       source: z.enum(sourceValues),
       domain: z.literal("parameters"),
       intent: ParametersIntentSchema,
+    })
+    .strict(),
+  z
+    .object({
+      version: z.literal("0.3"),
+      id: z.string(),
+      timestamp: z.number(),
+      source: z.enum(sourceValues),
+      domain: z.literal("mixer"),
+      intent: MixerIntentSchema,
     })
     .strict(),
 ]);
