@@ -46,6 +46,10 @@ const intents: Array<{ name: string; intent: Intent }> = [
   { name: "transport.loop_on", intent: { domain: "transport", intent: { action: "loop_on" } } },
   { name: "transport.loop_off", intent: { domain: "transport", intent: { action: "loop_off" } } },
   { name: "transport.set_loop", intent: { domain: "transport", intent: { action: "set_loop", startBars: 2, lengthBars: 4 } } },
+  { name: "transport.locate.cue", intent: { domain: "transport", intent: { action: "locate", cue_name: "Chorus" } } },
+  { name: "transport.create_cue", intent: { domain: "transport", intent: { action: "create_cue", name: "Drop", bars: 9 } } },
+  { name: "transport.rename_cue", intent: { domain: "transport", intent: { action: "rename_cue", cue_name: "Drop", new_name: "Breakdown" } } },
+  { name: "transport.delete_cue", intent: { domain: "transport", intent: { action: "delete_cue", cue_name: "Breakdown" } } },
   { name: "structure.create_track", intent: { domain: "structure", intent: { action: "create_track", role: "bass", type: "audio" } } },
   { name: "structure.create_midi_track", intent: { domain: "structure", intent: { action: "create_track", type: "midi" } } },
   { name: "structure.create_return_track", intent: { domain: "structure", intent: { action: "create_track", type: "return" } } },
@@ -97,6 +101,8 @@ const intents: Array<{ name: string; intent: Intent }> = [
   { name: "mixer.set.volume", intent: { domain: "mixer", intent: { action: "set", target, control: "volume", display_value: -6 } } },
   { name: "mixer.increase.send_index", intent: { domain: "mixer", intent: { action: "increase", target, control: "send", send_index: 0, amount: 3 } } },
   { name: "mixer.set.send_name", intent: { domain: "mixer", intent: { action: "set", target, control: "send", send_name: "Reverb", display_value: -12 } } },
+  { name: "mixer.set_routing.output", intent: { domain: "mixer", intent: { action: "set_routing", target, direction: "output", routing_name: "Master" } } },
+  { name: "mixer.set_routing.input_sub", intent: { domain: "mixer", intent: { action: "set_routing", target, direction: "input", routing_name: "Ext In", sub_routing_name: "1/2" } } },
   ...(["pitch", "duration", "dynamics", "articulation", "instrumentation", "time_point"] as const).flatMap((domain) => [
     { name: `${domain}.set_value`, intent: { domain, intent: { action: "set_value", value: 1 } } as Intent },
     { name: `${domain}.set_series`, intent: { domain, intent: { action: "set_series", series: [1, "C4"] } } as Intent },
@@ -131,6 +137,13 @@ describe("MIP schema action coverage", () => {
 
     expect(EnvelopeSchema.safeParse(envelope).success).toBe(true);
     expect(IntentSchema.safeParse({ domain: "transport", intent: { action: "launch" } }).success).toBe(false);
+  });
+
+  it("rejects invalid cue and routing intents", () => {
+    expect(IntentSchema.safeParse({ domain: "mixer", intent: { action: "set_routing", target, direction: "sideways", routing_name: "Master" } }).success).toBe(false);
+    expect(IntentSchema.safeParse({ domain: "mixer", intent: { action: "set_routing", target, direction: "output" } }).success).toBe(false);
+    expect(IntentSchema.safeParse({ domain: "transport", intent: { action: "rename_cue", cue_name: "Drop" } }).success).toBe(false);
+    expect(IntentSchema.safeParse({ domain: "transport", intent: { action: "delete_cue" } }).success).toBe(false);
   });
 
   it("normalizes single and array intents and validates message unions", () => {

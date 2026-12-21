@@ -4,6 +4,11 @@
 
 - Allow role-less track creation and add `return` as a `create_track` type.
 
+## 0.3.1
+
+- Add transport cue intents: `locate` by `cue_name`, and `create_cue`, `rename_cue`, `delete_cue`.
+- Add `mixer.set_routing` for track input and output routing, with optional `sub_routing_name`.
+
 ## 0.3.0
 
 - Add the `parameters` domain (`increase`, `decrease`, `set`) for explicit device-parameter control.
