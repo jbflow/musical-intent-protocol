@@ -110,6 +110,33 @@ const TransportLocateTimecodeSchema = z
     timecode: z.string(),
   })
   .strict();
+const TransportLocateCueSchema = z
+  .object({
+    action: z.literal("locate"),
+    cue_name: z.string(),
+  })
+  .strict();
+const TransportCreateCueSchema = z
+  .object({
+    action: z.literal("create_cue"),
+    name: z.string().optional(),
+    bars: z.number().optional(),
+    beats: z.number().optional(),
+  })
+  .strict();
+const TransportRenameCueSchema = z
+  .object({
+    action: z.literal("rename_cue"),
+    cue_name: z.string(),
+    new_name: z.string(),
+  })
+  .strict();
+const TransportDeleteCueSchema = z
+  .object({
+    action: z.literal("delete_cue"),
+    cue_name: z.string(),
+  })
+  .strict();
 const TransportSetTempoSchema = z
   .object({
     action: z.literal("set_tempo"),
@@ -148,6 +175,10 @@ export const TransportIntentSchema = z.union([
   TransportToggleRecordSchema,
   TransportLocateBarsSchema,
   TransportLocateTimecodeSchema,
+  TransportLocateCueSchema,
+  TransportCreateCueSchema,
+  TransportRenameCueSchema,
+  TransportDeleteCueSchema,
   TransportSetTempoSchema,
   TransportSetTimeSignatureSchema,
   TransportMetronomeOnSchema,
@@ -793,10 +824,21 @@ const MixerSetSchema = z
   })
   .strict();
 
+const MixerSetRoutingSchema = z
+  .object({
+    action: z.literal("set_routing"),
+    target: TargetRefSchema,
+    direction: z.enum(["input", "output"]),
+    routing_name: z.string(),
+    sub_routing_name: z.string().optional(),
+  })
+  .strict();
+
 export const MixerIntentSchema = z.union([
   MixerIncreaseSchema,
   MixerDecreaseSchema,
   MixerSetSchema,
+  MixerSetRoutingSchema,
 ]);
 
 export const IntentSchema = z.discriminatedUnion("domain", [

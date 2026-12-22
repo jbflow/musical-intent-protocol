@@ -132,6 +132,45 @@
         {
           "type": "object",
           "properties": {
+            "action": { "const": "locate" },
+            "cue_name": { "type": "string" }
+          },
+          "required": ["action", "cue_name"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "create_cue" },
+            "name": { "type": "string" },
+            "bars": { "type": "number" },
+            "beats": { "type": "number" }
+          },
+          "required": ["action"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "rename_cue" },
+            "cue_name": { "type": "string" },
+            "new_name": { "type": "string" }
+          },
+          "required": ["action", "cue_name", "new_name"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "delete_cue" },
+            "cue_name": { "type": "string" }
+          },
+          "required": ["action", "cue_name"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
             "action": { "const": "set_tempo" },
             "bpm": { "type": "number" }
           },
@@ -921,6 +960,18 @@
             "display_value": { "type": "number" }
           },
           "required": ["action", "target", "control", "display_value"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": { "const": "set_routing" },
+            "target": { "$ref": "#/definitions/TargetRef" },
+            "direction": { "enum": ["input", "output"] },
+            "routing_name": { "type": "string" },
+            "sub_routing_name": { "type": "string" }
+          },
+          "required": ["action", "target", "direction", "routing_name"],
           "additionalProperties": false
         }
       ]

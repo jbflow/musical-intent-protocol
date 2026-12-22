@@ -92,6 +92,10 @@ export type TransportIntent =
   | { action: "toggle_record" }
   | { action: "locate"; bars: number; beats?: number }
   | { action: "locate"; timecode: string }
+  | { action: "locate"; cue_name: string }
+  | { action: "create_cue"; name?: string; bars?: number; beats?: number }
+  | { action: "rename_cue"; cue_name: string; new_name: string }
+  | { action: "delete_cue"; cue_name: string }
   | { action: "set_tempo"; bpm: number }
   | { action: "set_time_signature"; numerator: number; denominator: number }
   | { action: "metronome_on" }
@@ -320,7 +324,8 @@ export type MixerControl = "volume" | "pan" | "send";
 export type MixerIntent =
   | { action: "increase"; target: TargetRef; control: MixerControl; send_index?: number; send_name?: string; amount: number }
   | { action: "decrease"; target: TargetRef; control: MixerControl; send_index?: number; send_name?: string; amount: number }
-  | { action: "set"; target: TargetRef; control: MixerControl; send_index?: number; send_name?: string; display_value: number };
+  | { action: "set"; target: TargetRef; control: MixerControl; send_index?: number; send_name?: string; display_value: number }
+  | { action: "set_routing"; target: TargetRef; direction: "input" | "output"; routing_name: string; sub_routing_name?: string };
 
 export type SeriesTransformOperation =
   | "invert"
